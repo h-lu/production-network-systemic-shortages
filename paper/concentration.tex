@@ -1,0 +1,450 @@
+\section{A short interval of widespread loss}\label{sec:concentration}
+
+For small noise, estimates up to constant factors do not say how
+rapidly the bulk of the network loses service. We show that the time
+before a sustained loss can grow like $\sigma^{-2}$ while the transition
+itself takes a bounded number of dates. This distinction also has a
+consequence for absolute fluctuations. We retain \eqref{eq:calibration}
+and the reference policy.
+
+\subsection{Firms and averages in the same time interval}
+
+For one buyer, a sufficient flow of inputs is necessary to keep its
+plan from falling. In the proof we will obtain the following bounds
+on the household fill and normalized gross output compatible with
+continued operation over a long window.
+\begin{equation}\label{eq:levels}
+ f_*=\frac{-\log q}{\log((54+26b)/81)}>0.1755,\qquad
+ g_*=\frac{c f_*}{\ystar(1-K/(rz))}>0.1617,\qquad b=1+\kappa_0 .
+\end{equation}
+Fix $0<d_C<f_*$ and $0<d_Y<g_*$. For example, one may use $0.17$
+and $0.16$ respectively. At date $t\ge H-1$ let
+\begin{equation}\label{eq:joint}
+ J_i(t)=\ind\{[\alpha_i]_{t,H}\ge d_C,\quad
+                     [Y_i/\ystar]_{t,H}\ge d_Y\}.
+\end{equation}
+Thus $J_i=1$ requires both rolling tests to be met at the same firm.
+We can test each aggregate separately or ask how many firms meet both.
+
+\begin{theorem}\label{th:window}
+There exist deterministic dates $t_\sigma\asymp\sigma^{-2}$ as
+$\sigma\downarrow0$ with the following properties for every sufficiently
+large fixed $H$.
+On $\Tree$, the first date $J_o=0$ and the first date after which
+$J_o$ stays zero (including that date) each satisfy
+\begin{equation}\label{eq:tails}
+ \PP_{\Tree}\{|\tau-t_\sigma|>x\}\le C e^{-c_1 x},\qquad x\ge0.
+\end{equation}
+If $\sigma\downarrow0$ and $\sigma^2\log N\to\infty$, with high
+probability all the following times lie in $[t_\sigma-C,t_\sigma+C]$. They are
+first and permanent passage below $d_Y,d_C$ of the respective
+rolling averages of $\by/\ystar,\bh$, and first and permanent passage
+of $N^{-1}\sum_i J_i$ below any given fixed $\rho\in(0,1)$.
+The constant may depend on $\rho,H,d_C,d_Y$.
+\end{theorem}
+
+In particular, if $\sigma^6\log N\to\infty$ while $\sigma\to0$,
+the time for even the last producer to fall below a fixed cutoff
+is of larger order than $t_\sigma$ by \cref{th:scale}. The two
+observations can then concern quite different stages of the same path.
+
+\subsection{Concentration of the first widespread depletion}
+
+Let $Q_i=W_i+m_i$. A small value suffices to start the deterministic
+propagation in \eqref{eq:ordinarypath}. A difficulty in counting
+small $Q_i$ upstream is that supplier histories depend on orders by
+common customers. The next variance bound does not require those
+histories to be independent.
+
+\begin{lemma}\label{lem:generation}
+Let $I_d(o)$ be the $K^d$ vertices with directed paths of length
+$d$ to $o$ in $\Tree$. If $X_v$ is the same square-integrable
+function of a finite marked ball at $v$, invariant under rooted
+isomorphisms preserving the arrows, then
+\[
+ \Var\left(K^{-d}\sum_{v\in I_d(o)}X_v\right)
+              \le (d+1)^2 K^{-d}\Var X_o .
+\]
+\end{lemma}
+\begin{proof}
+Centre $X_v$ and decompose it into components indexed by nonempty
+subsets $A$ of its marked vertices. The component for $A$ is
+\[
+ \sum_{B\subseteq A}(-1)^{|A|-|B|}
+             \E[X_v\mid\text{marks on }B].
+\]
+Summing recovers $X_v$. Integrating out any one vertex of $A$
+annuls the component by independence and cancellation in pairs.
+Components with distinct sets are therefore orthogonal even at
+different centres.
+
+Assign each set to the centre of its minimal spanning subtree,
+using the tail of the central edge if there are two central vertices.
+Write $h(v,u)$ for the $L^2$ norm of the sum assigned to $u$ from
+$X_v$. Thus $\sum_u h(v,u)^2=\Var X_o$. By orthogonality and the
+triangle inequality the variance of the unnormalized sum is at most
+$\sum_u(\sum_{v\in I_d(o)}h(v,u))^2$.
+
+For each $u$ split the inner sum according to the length $j$ of
+the common initial segment of the paths from $o$ to $u$ and $v$,
+ignoring directions. At fixed $u,j$ there are at most $K^{d-j}$
+choices of $v$. For fixed $v,j$ the path from $v$ to any such $u$
+begins with the specified $d-j$ downstream steps toward $o$.
+By symmetry among all $K^{d-j}$ downstream segments at $v$,
+the sum of $h(v,u)^2$ over these $u$ is at most
+$K^{-(d-j)}\Var X_o$. Thus for a fixed $j$, Cauchy--Schwarz within
+each inner sum and summation over $u$ give at most $K^d\Var X_o$.
+Apply Cauchy--Schwarz over $0\le j\le d$ and divide by $K^{2d}$.
+\end{proof}
+
+There is also a direct connection with Haagerup's inequality.
+Represent $\Tree$ on the free group on $K$ generators with edges
+$g s_j\to g$, so the incoming generation at the identity consists
+of positive words of length $d$. By rooted invariance the centred
+observations are translates of $X_o-\E X_o$ on the product of
+independent vertex marks. Choose a one-vertex orthonormal basis
+containing the constant one. Each nonconstant product basis vector
+has finite nonempty support. No nonidentity translation preserves
+that support, since such a translation has infinite order and all
+its orbits on vertices are infinite. Thus each orbit of these basis
+vectors spans a copy of the left regular representation.
+
+For convolution on this group by a kernel supported on words of
+length $d$, Haagerup's bound is $(d+1)$ times the kernel's
+$\ell^2$ norm \cite[Theorem~1.1]{KS}. The uniform kernel on the
+incoming generation has norm $K^{-d/2}$. Squaring the operator bound
+on each copy and summing gives \cref{lem:generation}.
+For positive words Kemp and Speicher \cite[Theorem~1.4]{KS} give
+the factor $\sqrt{e(d+1)}$ in place of $d+1$, improving the
+variance factor to $e(d+1)K^{-d}$ for $d\ge2$.
+
+The bound in \cref{lem:generation} applies at every date without dependence on the
+radius required to determine a firm's history. We use it to locate
+a date from which a small state at one vertex is rapidly transmitted
+to most of the tree in probability.
+
+\begin{lemma}\label{lem:deplete}
+For some fixed $\epsilon>0$ let
+$p_\sigma(t)=\PP_{\Tree}\{Q_o(t)\le\epsilon\}$ and
+$t_\sigma=\inf\{t:p_\sigma(t)\ge1/2\}$. Then
+$t_\sigma\asymp\sigma^{-2}$ and for every integer $k\ge0$,
+omitting negative dates,
+\begin{equation}\label{eq:deplete}
+ p_\sigma(t_\sigma-k)\le C e^{-b_1 k},\qquad
+ \PP_{\Tree}\{Q_o(t_\sigma+k)> e^{-b_1 k}\}\le C e^{-b_1 k}
+\end{equation}
+for all small positive $\sigma$.
+\end{lemma}
+\begin{proof}
+We first establish, for every $t,H\ge0$,
+\begin{equation}\label{eq:productbound}
+ p_\sigma(t)\PP_{\Tree}\{Q_o(t+H)>e^{-b_1H}\}\le C e^{-b_1H}.
+\end{equation}
+At $H\ge A/\sigma^2$ for large fixed $A$, apply \cref{lem:tree}
+at $t+H$ to $o$ and its suppliers. The convolution in
+\cref{lem:future} handles the inputs.
+
+Consider $H\le A/\sigma^2$. For $p=1/\sigma^2\ge1$ we have
+$\|Z\|_p=z\exp((p-1)\sigma^2/2)\le z e^{1/2}$.
+From $U'\le qU+wLZ$ and the geometric bounds on $G,S$ it follows
+by the triangle inequality that each state coordinate has $L^p$
+norm bounded independently of its date. Choose $B_0$ so large that
+an opening state coordinate exceeds $B_0$ with probability at most
+$e^{-c_2/\sigma^2}$. Use this $B_0$ in \eqref{eq:ordinarypath}
+and fix the resulting $\epsilon$, decreasing it to be less than
+$\ystar/2$.
+
+Take $d=\lfloor\eta H\rfloor$ for small $\eta>0$. At large $H$,
+$H\le T_{d-1}$ because $T_j$ grows geometrically, and
+$C_2^{d+1}\le e^{aH/2}$ after reducing $\eta$.
+On all the paths from $I_d(o)$ to $o$, bound the starting coordinates
+at date $t$ by $B_0$ and require the next $H$ marks per vertex to
+lie in $[z/2,2z]$. The probability of any failure is at most
+\[
+ C(H+1)K^d e^{-c_3/\sigma^2}\le C e^{-c_4 H}
+\]
+for small enough $\eta$ since $H\le A/\sigma^2$.
+One vertex in $I_d(o)$ with $Q_v(t)\le\epsilon$ now gives
+$Q_o(t+H)\le e^{-aH/2}$ by \eqref{eq:ordinarypath}. By
+\cref{lem:generation} and Chebyshev's inequality the probability
+there is none is at most $(d+1)^2K^{-d}/p_\sigma(t)$ if
+$p_\sigma(t)>0$. These estimates prove \eqref{eq:productbound}
+for small $b_1>0$, enlarging $C$ for bounded $H$.
+
+The first crossing of $1/2$ exists by \cref{lem:tree} and the
+input convolution, and lies between two positive multiples of
+$\sigma^{-2}$ by \eqref{eq:quiet} and the same upper estimate.
+In \eqref{eq:productbound} take the later date to be $t_\sigma-1$.
+For $H$ large enough that $e^{-b_1 H}<\epsilon$, the second
+probability is at least $1/2$. This gives the early bound in
+\eqref{eq:deplete}. Taking the starting date to be $t_\sigma$
+gives the late bound.
+\end{proof}
+
+\subsection{From a customer's plan to its supplier's household service}
+
+An order may be large without being filled. We need a quantitative
+lower bound on how often the supplier must deliver for the customer's
+plan to remain positive on a fixed scale. In this calculation
+$w=0.1$ and $r=q=0.9$ are used exactly.
+
+\begin{lemma}\label{lem:potential}
+On $j\to i$ let $x=z S_{ij}/U_i$, $x'=zS_{ij}'/U_i'$ and
+\[
+ V_0(x)=\log\max\{1+x/9,(8+2x)/9,(54+26x)/81\}.
+\]
+If $Z_i=z$ and $0\le x\le b=3.6$, then
+\begin{equation}\label{eq:potential}
+ \log(U_i'/U_i)\le\log q+V_0(x)-V_0(x')+\alpha_j V_0(b).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $f=F_i/U_i$, $h_0=1+f/9$ and $X=x+\alpha_j(b-x)$.
+Then $0\le f\le x\le X$, $U_i'/U_i=qh_0$, and
+$Y_i/U_i\ge\min(1,f)$. Hence $x'\le(X-\min(1,f))/h_0$.
+Writing $M=\exp V_0$, we first show $h_0 M(x')\le M(X)$.
+When $f\le1$, each line $A+B x$ in $M$ has $B\ge A/9$,
+so $h_0 A+B(X-f)\le A+BX$. When $f\ge1$, the upper bound
+$h_0 A+B(X-1)$ increases in $f$ and is greatest at $f=X$.
+There $(X-1)/(1+X/9)\le 2.6/1.4<9/4$, so only the first
+two lines can be active. Multiplying them by $1+X/9$ yields
+the second and third lines at $X$. This proves the first claim.
+
+It remains to bound $V_0(X)-V_0(x)$ by $\alpha_j V_0(b)$.
+For fixed $\alpha_j$, between breakpoints the derivative of the
+difference has constant sign, by subtracting the logarithmic
+derivatives of the two affine functions of $x$. When $X$ alone
+crosses a breakpoint the derivative jumps upwards. It suffices
+therefore to check $x=0,1,9/4,b$, the endpoints and the breakpoints
+of $M(x)$. At zero use $V_0(X)/X\le V_0(b)/b$ for $X>0$.
+Indeed on the first piece the ratio is at most $1/9$, and on
+the next two it increases. On each of these pieces
+$X V_0'(X)-V_0(X)$ decreases and is positive at the right endpoint
+using the left derivative. At $x=1$ the slope up to $9/4$ is at most
+$0.2$, and beyond $9/4$ the slope is at most $0.232$. Thus
+\[
+ V_0(X)-V_0(1)\le0.21(X-1)\le0.21(b-1)\alpha_j
+                  < V_0(b)\alpha_j
+\]
+for $\alpha_j>0$. For the first inequality beyond $9/4$, use
+$\log(5/4)+0.232(X-9/4)\le0.21(X-1)$ there.
+At $9/4$ use $0.232(b-9/4)<V_0(b)$, and at $b$ the difference
+vanishes. The case $\alpha_j=0$ is immediate. This proves
+\eqref{eq:potential}.
+\end{proof}
+
+We translate \eqref{eq:potential} into a bound on individual firms.
+There is also a useful identity in the other direction, from the
+orders of customers to the output of their supplier.
+
+\begin{lemma}\label{lem:early}
+For any fixed levels $d_C<f_*$ and $d_Y<g_*$ as in \eqref{eq:joint},
+for all sufficiently large fixed $H$ and $H-1\le t\le t_\sigma$,
+\begin{equation}\label{eq:early}
+ \PP_{\Tree}\{J_o(t)=0\}\le C e^{-b_2(t_\sigma-t)}
+\end{equation}
+for small $\sigma>0$.
+\end{lemma}
+\begin{proof}
+We first bound service at a single supplier. Require
+$|Z_i(s)/z-1|\le\eta$ for $0\le s\le t$ at its customer $i$,
+where $\eta\in(0,1/2)$ will be chosen small. Then $U_i,G_i$ stay
+bounded by a fixed $B$ using finite labour. By $q=r$ and
+\eqref{eq:input}, each normalized stock $x$ in \cref{lem:potential}
+obeys $x'\le\max\{x,b/(1-\eta)\}$. It starts at $r\kappa_0<b$.
+If $Q_i(t)>\epsilon$ as in \cref{lem:deplete}, then
+$U_i(t)\ge u_0>0$ for some fixed $u_0$. Indeed $m_i(t)\le
+2bU_i(t)/z$, and for any fixed $j\le t$,
+\[
+ G_i(t)\le r^j B+\sum_{k=1}^j r^k q^{-k} U_i(t).
+\]
+Choose $j$ large for the first term to be below $\epsilon/2$.
+When $t<j$ use $U_i(t)\ge q^j\ystar$.
+
+With these mark bounds, \eqref{eq:potential} holds throughout
+the window with an additive error $\omega(\eta)\to0$. To verify
+uniformity, write $v=Z_i/z$ and $y=Y_i/U_i$. The variables obey
+\[
+\begin{gathered}
+ 0\le x\le b/(1-\eta),\qquad 0\le f\le vx,\qquad
+ \min\{1,f\}\le y\le\min\{1,vx\},\\
+ x'=\frac{x-y/v+\alpha_j\pos{b/v-x}}{1+f/9}.
+\end{gathered}
+\]
+These sets lie in one compact set for $\eta<1/2$. Any limit as
+$\eta\to0$ satisfies the inequalities used in \cref{lem:potential},
+so continuity proves the error bound. Sum \eqref{eq:potential}
+over the $H$ dates. The plan at the end is at least $q u_0$,
+the initial one at most $B$ and $V_0$ is bounded there. Hence
+\begin{equation}\label{eq:fillfloor}
+ [\alpha_j]_{t,H}\ge f_*-\omega(\eta)/V_0(b)-C/H .
+\end{equation}
+
+For output, adding the supplier's balance to its customers' balances
+of that same good gives the exact identity
+\begin{equation}\label{eq:good}
+ Y_j=C_j+\sum_{i\in\cust(j)}Y_i/Z_i+R_j'/r-R_j,
+ \qquad R_j=G_j+\sum_{i\in\cust(j)}S_{ij}.
+\end{equation}
+Since $R_j\ge\sum_{i\in\cust(j)}Y_i/Z_i$, whenever the preceding
+bounds hold at $j$ and its customers,
+\begin{equation}\label{eq:individual}
+ [Y_j]_{t,H}\ge c[\alpha_j]_{t,H}
+   +\frac{1}{rz(1+\eta)}\sum_{i\in\cust(j)}[Y_i]_{t,H}-C/H .
+\end{equation}
+Here the endpoint error uses the bounded opening $R_j$.
+Iterate \eqref{eq:individual} from the root outward through a
+fixed number $D$ of customer generations and drop the nonnegative
+terminal production terms. If the service bound is $f_*-\zeta$
+throughout, then
+\begin{equation}\label{eq:geometric}
+ [Y_o/\ystar]_{t,H}\ge
+ \frac{c(f_*-\zeta)-C/H}{\ystar}
+ \sum_{k=0}^{D-1}\left(\frac{K}{rz(1+\eta)}\right)^k .
+\end{equation}
+The limit as the errors vanish and $D$ grows is $g_*$, since
+$K/(rz)=10/27<1$. Choose $D$ large, then $\eta$ small and $H$ large,
+so that both required levels are exceeded. This uses mark bounds
+and $Q_i(t)>\epsilon$ at only a fixed number of vertices, including
+one more generation for \eqref{eq:fillfloor}. The probability of
+failure at any of them is bounded by
+$C(t+1)e^{-c_2/\sigma^2}+Ce^{-b_1(t_\sigma-t)}$ by Gaussian
+tails and \eqref{eq:deplete}. Since $t_\sigma=O(\sigma^{-2})$,
+this proves \eqref{eq:early}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:window}]
+For early dates, sum \eqref{eq:early}. At $t_\sigma+k$, both flows
+are bounded by $Q_o$ and the second moments are bounded uniformly
+by the argument for \cref{lem:deplete}. Thus their expectations
+are at most $C e^{-c_2 k}$ by \eqref{eq:deplete} and Cauchy--Schwarz.
+Allowing for the fixed $H$ and summing Markov bounds controls all
+later successes of $J_o$. This proves \eqref{eq:tails}.
+
+For the finite economy take first the dates through $A/\sigma^2$
+for large fixed $A$, hence through $o(\log N)$. By
+\eqref{eq:meanvar}, Chebyshev's inequality and a union bound,
+uniformly on these dates the three observed averages of rolling
+output, rolling fill and $J$ differ from their tree expectations
+by $o_{\PP}(1)$. Indeed the radii are at most $2t+1$ and
+$e^{C/\sigma^2}=N^{o(1)}$. Apply \cref{lem:early} with slightly
+higher levels still below $f_*,g_*$. The expectations of all three
+averages then exceed the required levels by fixed margins through
+$t_\sigma-C$, choosing $C$ large. They lie below their levels by fixed
+margins from $t_\sigma+C$ onwards by the late expectation bounds.
+For remaining dates use Step 2 of the proof of \cref{th:midpoints}
+starting at $\lfloor A/\sigma^2\rfloor$ with $A$ large. Both
+rolling averages stay arbitrarily small with high probability, and
+$d_C N^{-1}\sum_i J_i(t)\le[\bh]_{t,H}$. This proves the claim.
+\end{proof}
+
+\subsection{Large absolute variance near the loss of service}
+
+The short interval in \cref{th:window} produces steep changes in the
+response to volatility. To include observations on individual dates
+we first check that their means have a positive lower bound before
+the transition. A bound on a moving average alone would allow all
+firms to stop on a particular date and resume on the next.
+
+\begin{lemma}\label{lem:single}
+For some $a_0>0$ and $D_0<\infty$, for all small positive $\sigma$ and
+$0\le t\le t_\sigma-D_0$, both
+$\E_{\Tree} Y_o(t)/\ystar$ and $\E_{\Tree}\alpha_o(t)$ exceed $a_0$.
+\end{lemma}
+\begin{proof}
+For a firm with $z/2\le Z\le 3z/2$ at each date from zero, use the bounds
+$U,G\le B$ and $U\ge u_0$ when $Q>\epsilon$ from the proof of
+\cref{lem:early}. Choose a large integer $D$ with
+$(q^D+r^D)B<\epsilon/3$. On a ball of radius $D+1$ require these
+mark bounds through $t+D$, and $Q>\epsilon$ at $t-1,t$ where
+defined, and at $t+D$. For $t\le t_\sigma-D_0$ the probability
+of all these requirements is at least $1/2$ by
+\cref{lem:deplete} and Gaussian tails for large $D_0$.
+
+Suppose $Y_v(t)\le u$ throughout the radius-$D$ ball, for a small
+constant $u<u_0$. Then $P_v(t)=Y_v(t)$ and some input has stock
+at most $2u/z<L$. For $t=0$ this is impossible for small $u$.
+Otherwise the selected supplier $j$ could not have filled its orders
+in full at $t-1$, by \eqref{eq:input} and
+$U_v(t-1)\ge u_0$. Thus $G_j(t)=0$. On subsequent dates on which
+$Y_j<c$ this surplus stays zero, and $X_{vj}\le Y_j$.
+Keeping each initially selected input, an induction for
+$0\le k\le D$ gives on the ball of radius $D-k$
+\[
+ S_{vj}(t+k)\le B_k u,\qquad P_v(t+k)\le(3z/2)B_k u,
+ \qquad B_0=2/z,\quad B_{k+1}=r(1+3z/2)B_k .
+\]
+Indeed the selected supplier is in the preceding larger ball,
+and $u$ can be taken so small that all production bounds are below
+$c$. At the centre \eqref{eq:stocks} and \eqref{eq:plan} now imply
+$Q_o(t+D)\le(q^D+r^D)B+C_Du<\epsilon$, a contradiction.
+Some firm in the ball therefore produces more than $u$. Its demand
+is bounded above by a fixed constant from the mark and plan bounds,
+so its household fill is bounded below too. Summing over this fixed
+ball and using homogeneity proves the claim.
+\end{proof}
+
+For any one of the following five observations use \eqref{eq:spatial}
+with radius $2t+1$ and display the amplitude as an argument.
+\[
+ X_i(t)=Y_i(t)/\ystar,\quad \alpha_i(t),\quad
+ [Y_i/\ystar]_{t,H},\quad [\alpha_i]_{t,H},\quad J_i(t).
+\]
+For rolling quantities use the conditions of \cref{th:window}. Define
+$\mathcal R_t$ as in \eqref{eq:relative} for that observation.
+
+\begin{theorem}\label{th:peak}
+Fix one of these observations. For every $\varepsilon\in(0,1)$
+and all sufficiently large integers $n$, at least $(1-\varepsilon)n$
+integer dates $t\in[n,2n]$ admit an amplitude
+$\sigma\asymp t^{-1/2}$ with $|t-t_\sigma|\le C$ such that
+\begin{equation}\label{eq:peak}
+ \mu_t(\sigma)\ge c_1,\qquad s_t^2(\sigma)\ge c_1 t,\qquad
+                     \mathcal R_t(\sigma)\ge c_1 t .
+\end{equation}
+The amplitude may depend on the observation and the date. Along
+any such sequence with $t=o(\log N)$ the normal limit
+\eqref{eq:localclt} holds and $\Var(\sum_i X_i)\sim N s_t^2$.
+\end{theorem}
+\begin{proof}
+The derivative with respect to $\sigma$ of the log density of
+$\log Z$ at a fixed argument is
+$(\xi^2-1)/\sigma-\xi$, with mean zero and variance $1+2/\sigma^2$.
+The derivative of $\E S$ for the finite network is its covariance
+with the sum of these scores through $t$. The observation is a
+function of the productivities with no further dependence on
+$\sigma$. Differentiation under the integral is justified on compact
+positive amplitude intervals by Gaussian domination and
+\eqref{eq:growth}, also for the indicator. Divide the covariance
+by $N$, use Cauchy--Schwarz and take $N\to\infty$ at fixed $t$.
+The variance limit follows from \eqref{eq:meanvar}. The derivative
+of the expectation per firm tends to that on the tree since only
+finitely many ball types occur and the graph law is independent
+of $\sigma$. Thus
+\begin{equation}\label{eq:score}
+ |\partial_\sigma\mu_t(\sigma)|^2
+            \le(t+1)(1+2/\sigma^2)s_t^2(\sigma).
+\end{equation}
+
+By \cref{lem:early,lem:single} and the late estimates in the proof
+of \cref{th:window}, there exist $u>0$ and $D$ such that for
+small $\sigma$, $\mu_t>2u$ at $t\le t_\sigma-D$ and $\mu_t<u$
+at $t\ge t_\sigma+D$, on dates when the observation is defined.
+For $I=[b/\sqrt n,B/\sqrt n]$, with $b$ small and $B$ large,
+these inequalities hold respectively at the two endpoints for
+every $n\le t\le2n$ because $t_\sigma\asymp\sigma^{-2}$.
+
+For any one amplitude at most $2D+1$ dates have
+$u\le\mu_t\le2u$. Integrating over $I$, the sum over dates of
+the lengths of these sets of amplitudes is at most $(2D+1)|I|$.
+Except for at most $\varepsilon n$ dates, the length at a date
+is at most $C_\varepsilon n^{-3/2}$. By continuity there is an
+interval in this set going from $2u$ to $u$, whether or not
+$\mu_t$ is monotone. At some amplitude in it the derivative has
+absolute value at least $c_\varepsilon n^{3/2}$. Inequality
+\eqref{eq:score} gives $s_t^2\ge c_2 n$ and the definition of
+$\mathcal R_t$ gives \eqref{eq:peak} since $\mu_t\le2u$ there.
+For the finite-network assertion use \cref{lem:localclt}, whose
+moment bounds are uniform here by \eqref{eq:moment}.
+\end{proof}

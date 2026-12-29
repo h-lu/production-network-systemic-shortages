@@ -1,0 +1,174 @@
+\subsection{Absolute and relative fluctuations at fixed volatility}\label{sec:relative}
+
+An economy producing nearly zero can have a very large coefficient of
+variation. We ask whether variation across economies actually grows
+relative to the mean, and how much of it can come from exceptional
+firms. For $X_i=Y_i(t)$ or $C_i(t)$ use $\mu_t,s_t^2$ from
+\eqref{eq:spatial} and define
+\begin{equation}\label{eq:relative}
+ \mathcal R_t^2=\frac{s_t^2}{\mu_t^2(e^{\sigma^2}-1)} .
+\end{equation}
+At each fixed $t$, \eqref{eq:meanvar} gives
+$s_t^2=\lim_{N\to\infty}\Var(\sum_i X_i)/N$. Thus \eqref{eq:relative}
+compares the squared coefficients of variation of total supply
+and total productivity as $N\to\infty$. For the production ratio in
+ \cite[(20), (B4)]{M2} we use a common observation date across economies.
+Averaging over dates, or conditioning on economies still operating,
+could give a different ratio.
+
+Ordinary output decays faster than exponentially by \cref{th:log}.
+To measure the contribution of exceptional producers take
+$M>-\log q+2\sqrt{2I_2}$ with $I_2$ from \eqref{eq:reserve-rate}.
+Define two costs on $\Tree$ by
+\begin{align}
+ I_Y&=\liminf_{t\to\infty}-\frac{\sigma^2}{t^2}
+                  \log\PP_{\Tree}\{Y_o(t)\ge e^{-Mt}\},\notag\\
+ I_C&=\min\left\{I_Y,\ \liminf_{t\to\infty}-\frac{\sigma^2}{t^2}
+                  \log\PP_{\Tree}\{C_o(t)=c\}\right\}.
+ \label{eq:costflow}
+\end{align}
+Full household delivery enters the second cost because a firm can
+sell out of finished stocks. A positive carryover implies full
+service on the preceding date. We will prove that neither cost
+depends on $M$ in the given range.
+
+\begin{theorem}\label{prop:relative}
+For every fixed $\sigma>0$ and both $X=Y,C$, as $t\to\infty$,
+\begin{gather}
+ s_t^2\le C e^{-c_1t^2},\qquad
+ \liminf_{t\to\infty}\frac{\log\mathcal R_t^2}{t}\ge 2\sigma^2 ,
+ \label{eq:growrel}\\
+ \limsup_{t\to\infty}t^{-2}\log\mathcal R_t^2>0
+       \quad\Longleftrightarrow\quad 2\lambda\sigma^2>I_X .
+ \label{eq:iffrel}
+\end{gather}
+Here $0<I_C\le I_Y\le I_2$. If $2\lambda\sigma^2<I_X$, then
+$\log\mathcal R_t^2\asymp t$. This holds for all sufficiently
+small fixed positive amplitudes. If $2\lambda\sigma^2>I_2$, then
+$\log\mathcal R_t^2\asymp t^2$.
+
+For $t=o(\sqrt{\log N})$ the normal approximation
+\eqref{eq:localclt} holds and
+\[
+ \frac{\Var(\sum_i X_i)/(\E\sum_i X_i)^2}
+      {\Var(\sum_i Z_i(t))/(\E\sum_i Z_i(t))^2}
+                =(1+o(1))\mathcal R_t^2.
+\]
+\end{theorem}
+
+At $K=6$, $q=r=0.9$, $\sigma=0.7833$ we have $I_2<0.062$ and
+$2\lambda\sigma^2>0.064$. In this example both relative variances
+have logarithms of quadratic order. The equivalence
+\eqref{eq:iffrel} is a criterion in terms of probabilities on the
+tree. We do not assume that their rates converge or are monotone
+in $\sigma$.
+
+The proof uses two facts established in \cref{sec:moments}. First,
+successive production dates eventually exhaust the same input.
+Following that input upstream identifies a sum of fresh log
+productivities in the log flow. Second, we can stop the calculation
+on reaching an exceptional producer and bound the moments of everything
+purchased downstream. We first show why the resulting individual
+variation cannot disappear in the aggregate.
+
+\begin{proof}
+We separate the variation induced by the current productivity from
+the effects of earlier shocks, and then consider the cost of
+exceptional production.
+
+\smallskip\noindent\textbf{Step 1. Bounds after aggregation.}
+By \eqref{eq:smallmom} and Cauchy--Schwarz the covariance sum is at
+most $\mathcal B(4t+2)\E_{\Tree}X_o^2\le Ce^{-c_1t^2}$.
+Nonnegative products give
+\begin{equation}\label{eq:nonnegative}
+            s_t^2\ge \E_{\Tree}X_o^2-\mathcal B(4t+2)\mu_t^2 .
+\end{equation}
+For a second bound let $\mathcal F_t$ contain the graph and all
+productivities strictly before $t$. Write $\mathcal E_i$ for the opening event
+\[
+ G_i(t)=0,\quad m_i(t)\le \min\{L,e^{-\lambda t^2/3}\},\qquad
+             U_k(t)\le1\quad(k\in\cust(i)).
+\]
+For large $t$ on $\mathcal E_i$, $4m_i(t)<\min\{c,U_i(t)\}$.
+As $Z_i(t)$ increases from $[1,2]$ to $[3,4]$, production increases
+by at least $m_i(t)$. The household delivery increases by at least
+$c\,m_i(t)/(c+Kb)$ if all the customers have current productivities
+at least one, where $b=1+\kappa_0$. For other customer marks the
+delivery is nondecreasing. Moreover the firm's orders can only fall,
+so household deliveries by its suppliers are nondecreasing as well.
+
+All these mark intervals have fixed positive probabilities.
+Consequently the conditional expectation of $\sum_j X_j$ given
+$\mathcal F_t$ and $Z_i(t)$ has conditional variance at least
+$c_2 m_i(t)^2$ on $\mathcal E_i$. As in Step 1 of the proof of \cref{th:average},
+sum the orthogonal projection variances and let $N\to\infty$ at
+fixed $t$. Since $X_i\le Z_i m_i$ on $\mathcal E_i$ and $Z_i$ is fresh,
+\begin{equation}\label{eq:project}
+ s_t^2\ge c_2\E_{\Tree}[m_o(t)^2\ind_{\mathcal E_o}]
+             \ge c_3\E_{\Tree}[X_o^2\ind_{\mathcal E_o}] .
+\end{equation}
+
+\smallskip\noindent\textbf{Step 2. A lower bound for every positive amplitude.}
+Fix $D>100(1+\sigma^2+\log(2K+1))$. By \cref{lem:mix}, for
+$n=\lceil C_D\sqrt t\rceil$ there are an $\mathcal F_n$-measurable
+$H_t$ and a variable $\mathcal Z_t$ with conditional law
+$\mathcal N(0,v_t)$, $v_t=\sigma^2(2(t-n)+1)$, such that
+\[
+                   |\log X_o-H_t-\mathcal Z_t|\le 1
+\]
+on an event $E\subseteq\mathcal E_o$ with $\PP_{\Tree}(E^c)\le e^{-Dt}$.
+Here we suppress the tree subscript. Put
+$B=\{\PP(E^c\mid\mathcal F_n)\le e^{-Dt/2}\}$, so
+$\PP((B\cap E)^c)\le 2 e^{-Dt/2}$.
+
+If $B\cap E$ accounts for less than half the mean, Cauchy--Schwarz
+gives $\E X_o^2/\mu_t^2\ge e^{Dt/2}/8$, enough by
+\eqref{eq:nonnegative}. Otherwise, on $B$,
+\[
+\begin{aligned}
+ \E[X_o\ind_E\mid\mathcal F_n]&\le e^{H_t+1+v_t/2},\\
+ \E[X_o^2\ind_E\mid\mathcal F_n]&\ge \tfrac12 e^{2H_t-2+2v_t}.
+\end{aligned}
+\]
+Indeed the omitted conditional expectation of $e^{2\mathcal Z_t}$ is at most
+$e^{4v_t-Dt/4}$ by Cauchy--Schwarz. The second line is therefore at
+least a constant times $e^{v_t}$ times the square of the first
+conditional moment. Integrating over $B$ and using Cauchy--Schwarz
+again gives $\E[X_o^2\ind_{B\cap E}]\ge c_4e^{v_t}\mu_t^2$.
+Use \eqref{eq:project} and $v_t/t\to2\sigma^2$ to obtain
+\eqref{eq:growrel}.
+
+\smallskip\noindent\textbf{Step 3. The quadratic scale.}
+By \cref{lem:moments}, if $2\lambda\sigma^2\le I_X$ the second
+moment has upper log rate at most $-2\lambda$ in units of $t^2$.
+The first moment is at least $e^{-\lambda t(t-1)-Ct}$.
+Thus $\log\mathcal R_t^2=o(t^2)$, with upper bound $O(t)$ in
+the strict case by the same lemma and the covariance upper bound.
+
+If $I_X<2\lambda\sigma^2$, take $I_X/\sigma^2<b_1<2\lambda$
+and $b_1/2<b_2<\lambda$. On arbitrarily large dates we have
+$\E X_o^2\ge e^{-b_1t^2}$ by \cref{lem:moments}. When
+$I_2<2\lambda\sigma^2$, choosing $b_1>I_2/\sigma^2$ gives the
+same lower bound on all large dates by \cref{lem:reserves}.
+On these dates split at $X_o=e^{-b_2t^2}$ to get
+\[
+ \frac{\mu_t^2}{\E X_o^2}\le
+       2e^{-(2b_2-b_1)t^2}+2\PP\{X_o>e^{-b_2t^2}\}
+                                      \le C e^{-c_5t^2}
+\]
+by Cauchy--Schwarz and \cref{th:log}. Thus \eqref{eq:nonnegative}
+gives $s_t^2\ge \E X_o^2/2$ for large such $t$. The upper bound
+$\log\mathcal R_t^2=O(t^2)$ follows from the lower bound on $\mu_t$.
+This proves \eqref{eq:iffrel} and the two orders.
+
+Finally $1/s_t^2$ and $1/\mu_t$ are $N^{o(1)}$ if
+$t=o(\sqrt{\log N})$, by \eqref{eq:growrel}, the mean bound and
+positive definiteness at fixed dates. Apply \cref{lem:localclt} and
+use $(e^{\sigma^2}-1)/N$ for the productivity variance divided by
+squared mean.
+\end{proof}
+
+In \cref{prop:relative} the limiting variance $s_t^2$ tends to zero
+with time. We next vary the amplitude with the horizon.
+Near a loss of service we will see large absolute fluctuations even
+while mean service is bounded away from zero.

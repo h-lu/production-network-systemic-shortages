@@ -1,0 +1,355 @@
+\section{What a higher inventory target buys}\label{sec:intervention}
+
+The long-run bounds allow considerable variation in the desired
+buffer. A buffer can still change which goods are available to
+households before widespread depletion. We compare instructions
+from the same opening. Giving firms the inventory that would have
+accumulated under a different past policy would change the resource
+constraint.
+
+Under proportional rationing a retailer can improve its allocation
+by overstating requirements. Cachon and Lariviere \cite[\S3, Theorem~3]{CL}
+show why truthful ordering fails to be a dominant equilibrium with
+individually responsive allocations. Bray et al.\ \cite[Fig.~6]{Bray}
+estimate how strategic orders amplify fluctuations. In the present
+model every buyer follows its prescribed rule. The question is what
+happens to a particular buyer when others raise their targets as well.
+
+\subsection{How a larger common order can reduce a delivery}
+
+Fix finite opening balances with strictly positive plans and input
+stocks and nonnegative finished stocks. Increase the common
+$b=1+\kappa$ to $b+\Delta$, $\Delta>0$, with the
+same productivities. Use superscripts $-$ and $+$ for the two
+outcomes. At the current date production is unchanged, demand
+weakly increases and every household fill weakly decreases.
+All next plans weakly increase. A buyer can nevertheless receive
+less material if the orders of other customers increase fast enough.
+
+\begin{proposition}\label{prop:loss}
+Consider $j\to i$ and put
+\[
+ s=S_{ij},\quad H=\sum_{v\in\cust(j)\setminus\{i\}}S_{vj}-c,\quad
+ p=O_{ij}^-,\quad W=Y_j+G_j,\quad \theta=\frac{\Delta}{b+\Delta}.
+\]
+A strict loss $X_{ij}^+<X_{ij}^-$ requires $H>0$ and
+$p>a=sc/H$. In that case
+\begin{align}
+ \frac{X^-_{ij}}{W}>\frac{X^+_{ij}}W&>\frac{s}{s+H},\notag\\
+ 1-\frac{X^+_{ij}}{X^-_{ij}}
+ &\le\frac{\theta H(p-a)}{p(p+d)}
+ \le\frac{\theta H}{(\sqrt a+\sqrt{a+d})^2},
+ \qquad d=c+\theta(s+H).
+ \label{eq:loss}
+\end{align}
+For $H>0$ and fixed $W$, the sharp supremum of the relative loss
+over customer productivities equals the middle expression at
+$p=\max\{a+\sqrt{a(a+d)},W-c\}$. In particular with full support
+and positive noise a loss is possible precisely when $H>0$.
+\end{proposition}
+\begin{proof}
+A loss requires a positive old order and rationing at the new
+setting. Write $D=D_j^-$. For an active order the new amount is
+$(O^-+\theta S)/(1-\theta)$, and for any other order this is an
+upper bound. Thus
+\[
+ D_j^+\le\frac{D+\theta(s+H)}{1-\theta},\qquad
+ \frac{X^+_{ij}}{X^-_{ij}}\ge
+ \left(1+\frac{\theta s}{p}\right)
+ \frac{\max\{W,D\}}{D+\theta(s+H)},\qquad D\ge c+p.
+\]
+For this ratio to be below one we need $sD<p(s+H)$, giving
+$pH>sc$. Also $(p+\theta s)/(D+\theta(s+H))>s/(s+H)$, which
+bounds the new share from below. Replacing the maximum by $D$
+and then using $D\ge c+p$ proves the first loss bound.
+Its derivative has the sign of $a(a+d)-(p-a)^2$ for $p>a$.
+
+For fixed $p$ the ratio bound is minimized at
+$D=\max\{c+p,W\}$. On $p<W-c$ this minimum decreases with $p$.
+Hence the maximizing $p$ is the one stated. Set each other buyer's
+$U_v/Z_v$ equal to $S_{vj}/b$ and choose $U_i/Z_i=(s+p)/b$.
+All demand bounds are attained with $D=c+p\ge W$. There are no
+loops so $W$ does not constrain these choices. Continuity gives
+strict losses in a neighbourhood whenever the supremum is positive.
+\end{proof}
+
+For fixed marks the common values of $b$ that meet a lower bound
+on a particular delivery form an interval, possibly empty.
+Indeed for $a_0>0$ and $n_v=U_v/Z_v$, $X_{ij}\ge a_0$ is equivalent to
+\[
+ bn_i-s\ge a_0,\qquad
+ (W-a_0)(bn_i-s)\ge a_0\left(c+
+       \sum_{v\in\cust(j)\setminus\{i\}}\pos{bn_v-S_{vj}}\right).
+\]
+The left sides are affine and the right sides convex in $b$.
+Next stocks inherit this interval property since current consumption
+is fixed. Current fill is nonincreasing and next plans are
+nondecreasing. For fixed next productivities a lower bound on next
+production is a lower bound on the next plan and on every effective
+input. Thus any simultaneous set of these requirements still gives
+an interval, even when imposed under several shock scenarios. This argument
+holds the opening fixed and makes no claim about later revisions.
+
+\subsection{When a delivery loss cuts production}
+
+A reduction in a receipt matters for next output only through the
+capacity left after use, ageing and deliveries. The exact output
+loss is the maximum of the losses attributable to individual inputs.
+Summing over inputs can count the same lost production several times.
+
+\begin{proposition}\label{prop:amount}
+In the comparison of \cref{prop:loss}, fix buyer $i$ and its next
+productivity $V=Z_i'$. For each supplier $j$ use
+$s=S_{ij}$, $p=O_{ij}^-$, $W=Y_j+G_j$, and set
+\[
+ d_j=s-Y_i/Z_i,\quad \beta_j=p/D_j^-,\quad
+                   \gamma_j=O_{ij}^+/D_j^+ .
+\]
+Define
+\[
+ E_j=\min\left\{p,\ \frac Lr-d_j,\ \frac{U_i^{\prime-}}{rV}-d_j,\
+          \min_{\ell\in\sups(i)\setminus\{j\}}(S_{i\ell}+X^-_{i\ell}-s)
+                                                        \right\}.
+\]
+Then
+\begin{equation}\label{eq:amount}
+ \pos{Y_i^{\prime-}-Y_i^{\prime+}}
+  =\max_{j\in\sups(i)}\ell_j,\qquad
+ \ell_j=rV\pos{\min\{E_j,\beta_j W\}-\gamma_j W}.
+\end{equation}
+Suppose in addition that
+$\sups(j)\cap\bigl(\{i\}\cup(\sups(i)\setminus\{j\})\bigr)=\varnothing$.
+Then as $Z_j$ alone varies, $\ell_j>h$ for $h\ge0$ precisely when
+$\beta_j>\gamma_j>0$ and
+\begin{equation}\label{eq:intervalquantity}
+             \frac{h}{rV(\beta_j-\gamma_j)}
+                 < W < \frac{E_j-h/(rV)}{\gamma_j}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The plan cannot fall and the labour bound is unchanged, so the loss
+is the largest $\pos{Y_i^{\prime-}-VS_{ij}^{\prime+}}$.
+Subtract $rVd_j$ from both terms inside this difference and divide
+by $rV$. The remaining old quantity is $\min\{E_j,\beta_j W\}$
+since $X^-_{ij}=\min\{p,\beta_j W\}$. The new receipt is
+$\min\{O^+_{ij},\gamma_j W\}$ with $O^+_{ij}\ge p\ge E_j$.
+This proves \eqref{eq:amount}. A positive difference requires
+$\beta_j>\gamma_j$ and thus $p>0$ and $\gamma_j>0$. Under the
+extra condition the orders of $j$ affect neither the revision at
+$i$ nor the other deliveries to $i$. Hence $E_j,\beta_j,\gamma_j$
+are fixed as $Z_j$ varies, and the two inequalities follow by
+solving $\ell_j>h$.
+\end{proof}
+
+Under this extra condition, for $E_j>0$ and $\beta_j>\gamma_j>0$
+the loss through $j$ increases
+up to $W=E_j/\beta_j$ and falls to zero at $E_j/\gamma_j$, restricted
+to the attainable range $G_j<W\le G_j+U_j$. When the supplier has
+no surplus, very low output leaves almost nothing to divert.
+Conditional on the opening balances, at positive volatility the
+fresh productivity draw gives supply an atom at the upper endpoint,
+\[
+ \PP\{W=G_j+U_j\mid\text{opening}\}
+ =\PP\{Z_j\ge U_j/\min(L,m_j)\}>0 .
+\]
+Thus equality at either boundary in \eqref{eq:intervalquantity}
+can matter for probabilities. At zero volatility supply misses the
+cap whenever $z\min(L,m_j)<U_j$.
+
+A single buyer raising its target has a different effect. It takes
+a weakly larger amount since $p\min(1,W/(D_{\rm other}+p))$
+increases in $p$ for fixed positive other demand. Its own current
+sales and next plan stay unchanged because there are no loops.
+Its next production weakly increases, while households and rivals
+at the supplier can receive less.
+
+The difference can be strict on every graph in \eqref{eq:calibration}
+with $L=1$. At \eqref{eq:initial} put $U=300/29$, $s=39/29$ and
+$b=3.6$. Pick a buyer $i$ and a supplier $j$. Set
+\[
+ Z_i=bU/(18+s),\qquad Z_j=1/2,\qquad
+ Z_k=bU/s\quad(k\ne i,j),\qquad Z_i'=10 .
+\]
+The buyer orders $18$ from each supplier and uses one unit of
+each input. At $j$ it receives $18/(2\cdot24)=3/8$. At every
+other supplier it receives at least $18U/(24+2bU)>1$, even if
+$j$ orders there. Thus $Y_i'=10r(s-1+3/8)<qU$, determined
+by $j$. A unilateral increase strictly raises that receipt and
+production. With a common increase all rivals at $j$ enter from
+zero orders. The ratio bound in the proof of \cref{prop:loss}
+is attained there with $H=21/29$ and $p=18>78/7=a$, so the
+receipt and production strictly fall. For each fixed increase,
+continuity gives a positive probability of these strict comparisons
+at every $\sigma>0$.
+
+\subsection{The first sacrifice and the next production gain}
+
+At the ordinary opening with $L=1$ the stock left after current use
+limits the effect of a lost delivery. We use this fact to obtain a
+comparison valid on every graph, including graphs with reciprocal
+links. Couple all amplitudes by using the same standard normals.
+
+\begin{theorem}\label{th:gain}
+Under \eqref{eq:calibration} with $L=1$, start at \eqref{eq:initial}
+and raise the common $\kappa_0=2.6$ by $\Delta$ from date zero.
+On every admissible graph, except with probability at most
+\begin{equation}\label{eq:gainchance}
+ 2^{-N/6}+e^{-0.022N},
+\end{equation}
+simultaneously for all $0\le\sigma\le0.8$ and $0<\Delta\le1.2$,
+\[
+ \bh^+(0)<\bh^-(0),\qquad \by^+(1)>\by^-(1).
+\]
+For every fixed comparison in these ranges and every $N$,
+$\E(\by^+(1)-\by^-(1))>0.007\Delta$.
+\end{theorem}
+
+The failure bound is below $7\cdot10^{-8}$ at $N=750$. It concerns
+the sign of an aggregate change. Individual production can fall.
+We give the probability calculation explicitly because different
+firms share customers and because the range of comparisons is
+continuous. The product bound \eqref{eq:holder} below is the
+equal-weight case of Finner's inequality \cite{Finner}, stated in
+\cite[Theorem~2.1]{PRW}. Assign weight $1/d$ to each function's
+set of coordinates. The weights at any coordinate sum to at most one.
+Repeated sets can be distinguished by adjoining a separate unused
+independent coordinate to each.
+
+\begin{proof}
+Write $U=300/29$, $s=39/29$, $b=3.6$, and
+$Z_i^{[v]}$ for the date-zero productivity at amplitude $v$.
+We first bound possible losses by a count of low-productivity sellers
+and then construct gains that do not require any deliveries.
+
+\smallskip\noindent\textbf{Step 1. Household service.}
+If the average of the six customers' standard normals at a supplier
+is nonpositive, their average inverse productivity is at least
+$1/18$ for every $\sigma\ge0$ by convexity. Old demand is then
+at least $6+6(bU/18-s)=U$. Some order is positive and all increases
+strictly reduce the supplier's fill, since supply is at most $U$.
+To bound the probability that no such supplier exists, use
+\begin{equation}\label{eq:holder}
+ \E\prod_i f_i\le\prod_i(\E f_i^d)^{1/d}
+\end{equation}
+for nonnegative functions of independent variables, each variable
+occurring in at most $d$ functions. Indeed integrate one variable
+at a time by H\"older's inequality with exponent $d$, padding
+with factors one. The iterated $d$-norms give \eqref{eq:holder}.
+Here $d=6$ and the indicators of a positive customer mean have
+expectation $1/2$.
+
+\smallskip\noindent\textbf{Step 2. Charging a loss to a supplier.}
+At this opening $H=21/29$, $a=78/7$ and $s/(s+H)=13/20$ in
+\cref{prop:loss}. A receipt loss requires
+\[
+ Z_i(0)<bU/(a+s)=504/169
+\]
+at date zero. Hence the buyer uses one unit of every
+input, its next plan is $qU+wZ_i(0)$ under both instructions, and
+its pre-delivery remainder is $s-1=10/29$. For a fall in next
+production choose a minimizing new input that is below both the
+old effective input and the labour cap. Its receipt has fallen,
+and $X_{ij}^+<1/r-(s-1)=200/261$. Thus the seller has
+$Y_j(0)=\min\{Z_j(0),U\}<(200/261)/(13/20)=4000/3393$.
+Since each losing buyer takes over half that seller's supply,
+two such buyers cannot be charged to the same seller.
+
+If the relative loss on a receipt is bounded by $e$, a slot with
+old next stock $x$ has new stock at least $(1-e)x+er(s-1)$.
+Capping both stocks at one bounds the relative loss by
+$e(1-r(s-1))=20e/29$, whether $x$ is above or below one.
+The bound is preserved by taking the minimum over inputs and then
+with the unchanged plan. By \eqref{eq:loss}, $\theta/\Delta\le1/b$
+and $d\ge c$, each production loss divided by $\Delta$ is at most
+\begin{equation}\label{eq:harm}
+ (qU+w\,504/169)\frac{20}{29}
+        \frac{5s-6}{b(\sqrt{78/7}+\sqrt{78/7+6})^2}<0.024 .
+\end{equation}
+As $\log Z_j^{[\sigma]}$ is concave in $\sigma$ and $Z_j^{[0]}=18$
+at zero amplitude, any such low draw implies the event
+$L_j=\{Z_j^{[0.8]}<4000/3393\}$ in amplitude notation.
+
+\smallskip\noindent\textbf{Step 3. A sufficient condition for gains.}
+Write $m=3s/b=65/58$, $g=wm$ and $\sigma_*=0.8$. At each firm define
+\[
+ A_i(\sigma)=\max\left\{17,\sum_{k\in\cust(i)}
+                      \max\{s,bU/Z_k^{[\sigma]}\}\right\}.
+\]
+The sum equals $D_i^-+6s-c$, so $A_i\ge D_i^-+1.2m$.
+It is log-convex in $\sigma$ because maxima and sums of positive
+log-convex functions are log-convex, the latter by H\"older.
+Let $E_i$ require
+\begin{equation}\label{eq:gainconditions}
+ A_i(\sigma_*)\le50,\qquad Z_i^{[\sigma_*]}\ge A_i(\sigma_*),
+ \qquad
+ \#\{k\in\cust(i):\xi_k(0)<\sqrt{2\log(20/13)}\}\ge3 .
+\end{equation}
+At amplitude zero $A_i=17<18$. Log-convexity and the concavity
+of $\log Z_i$ give $A_i\le50$ and $Z_i\ge A_i$ throughout.
+The last condition ensures at least three strictly positive old
+orders over the entire amplitude interval, since
+$\sigma\xi-\sigma^2/2\le\pos{\xi}^2/2$ and $bU/(18s)=20/13$.
+Their total planned requirement is at least $m$, so demand rises by
+at least $m\Delta$. The new plan reaches at least
+$qU+w(D_i^-+m\Delta)$, while the old one is $qU+wD_i^-$.
+
+Let $F_i^*$ require date-one productivity at $\sigma_*$ to be at
+least $17$, hence at least $17$ throughout. Even with no deliveries,
+the new production then reaches the stated lower bound on the plan.
+Indeed, for $17\le A\le50$,
+\begin{equation}\label{eq:seventeen}
+ 17\min\{1,r(s-U/A)\}\ge qU+wA .
+\end{equation}
+The nonconstant branch minus the right side is concave and positive
+at both endpoints. The constant branch dominates the right side at
+$50$. Consequently on $E_i\cap F_i^*$ production rises by at least
+$g\Delta$.
+
+\smallskip\noindent\textbf{Step 4. A probability bound without a grid of policies.}
+Here $Z$ denotes a draw at $\sigma_*$, and $S(x)=\PP(Z\ge x)$.
+Explicitly $S(x)=\Phi(-\log(x/18)/\sigma_*-\sigma_*/2)$, with
+$\Phi$ the standard normal distribution function.
+We use the following conservative bounds.
+\begin{equation}\label{eq:p-n-x}
+ \PP(E_i)\ge p_0=0.17,\qquad \PP(F_i^*)\ge n_0=0.37,\qquad
+                 \PP(L_i)\le x_0=0.00132.
+\end{equation}
+For the first, put $A=A_i(\sigma_*)$, $v=17/6$, $k=bU/18$ and
+$u=(\log(k/v)+\sigma_*^2/2)/\sigma_*$. Since $v>s$,
+$A\le17+\sum_{k'\in\cust(i)}\pos{bU/Z_{k'}-v}$.
+Completing the square in the normal integral gives
+\begin{equation}\label{eq:EA}
+ \E A\le17+6\{k e^{\sigma_*^2}\Phi(u+\sigma_*)-v\Phi(u)\}<27.056 .
+\end{equation}
+The density of $Z$ decreases for $x\ge17$ since its mode is
+$18e^{-3\sigma_*^2/2}<17$. Hence $S$ is convex there.
+Its tangent at $27$ is already negative at $50$, so it bounds
+$\ind_{\{A\le50\}}S(A)$ from below. Independence of the seller
+from its customers and $S(27)>0.18224$,
+$-0.01225<S'(27)<-0.01224$ give a lower bound
+$0.18224-0.01225\cdot0.056$ for the probability of the first
+two conditions in \eqref{eq:gainconditions}. Failure of the last has
+probability $a_0^6+6a_0^5(1-a_0)+15a_0^4(1-a_0)^2<0.0108$
+at $a_0=\Phi(-\sqrt{2\log(20/13)})$. This proves the first
+inequality in \eqref{eq:p-n-x}. The others follow by evaluating
+$S(17)$ and $1-S(4000/3393)$.
+
+For every amplitude and increase in the given ranges, pathwise,
+\begin{equation}\label{eq:signed}
+ \frac{\by^+(1)-\by^-(1)}{\Delta}\ge
+ \frac1N\sum_i\left(g\ind_{E_i}\ind_{F_i^*}-0.024\ind_{L_i}\right).
+\end{equation}
+Taking expectations gives $gp_0 n_0-0.024 x_0>0.007$.
+For the probability of a nonpositive right side use the exponential
+Markov bound with multiplier $-12$ on the sum. Integrate the
+independent fresh events $F_i^*$ first. Each remaining factor
+depends on one seller and its six customers, so each normal occurs
+in seven factors. Since $E_i$ and $L_i$ are disjoint, \eqref{eq:holder}
+bounds the probability by
+\[
+ \left[1+x_0(e^{84\cdot0.024}-1)
+ -p_0\{1-(1-n_0(1-e^{-12g}))^7\}\right]^{N/7}
+       \le e^{-0.022N}.
+\]
+Together with Step 1 this proves \eqref{eq:gainchance}.
+\end{proof}

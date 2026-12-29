@@ -1,0 +1,185 @@
+\section{Aggregate losses and fluctuations}\label{sec:averages}
+
+The last suppliers can keep the maximum above a cutoff even when
+households receive very little on average. Here we study averages
+across the entire economy under the reference policy. This fixes
+the information used at each vertex, so disjoint sets of marks give
+independent observations conditionally on the graph.
+
+\subsection{Averages of local observations}
+
+We give a calculation that applies to several flows and to tests
+spanning several dates. Let $X_i$ be the same real function of a
+marked ball of radius $R$ at each centre, invariant under rooted
+isomorphisms respecting the arrows. Set
+\begin{equation}\label{eq:spatial}
+ \mu=\E_{\Tree} X_o,\qquad
+ s^2=\sum_{\dist(o,v)\le 2R}\Cov_{\Tree}(X_o,X_v),\qquad
+ S=\sum_{i=1}^N X_i .
+\end{equation}
+The sum on $\Tree$ includes all orientations of the path from $o$
+with their multiplicities. The radius may grow with $N$.
+
+\begin{lemma}\label{lem:localclt}
+Suppose $R=o(\log N)$ and for each fixed integer $j\ge1$ the
+conditional absolute $j$th moments on all graphs and on $\Tree$
+are bounded by $C_j e^{C_j R}$. Then
+\begin{equation}\label{eq:meanvar}
+ |\E S-N\mu|+|\Var S-Ns^2|\le C e^{C R}.
+\end{equation}
+The conditional mean and variance obey the same bound with random
+factor $1+Z^*_{3R}$ from \cref{lem:balls}. If $s^2>0$ with
+$1/s^2\le N^{o(1)}$, then
+\begin{equation}\label{eq:localclt}
+ \frac{S-N\mu}{\sqrt{N}s}\ \Longrightarrow\ \mathcal N(0,1)
+\end{equation}
+also conditionally in probability over the graphs.
+\end{lemma}
+
+\begin{proof}
+For a tree ball of radius $3R$ the conditional expectation at its
+centre is $\mu$, and the sum of conditional covariances with that
+centre is $s^2$. Every possible dependent partner is within $2R$,
+and its observations use only the larger ball. At each exceptional
+centre the discrepancy is at most $Ce^{CR}$ by Cauchy--Schwarz.
+This proves the conditional bound. Taking expectations and using
+$\E(Z^*_{3R})^2\le Ce^{CR}$ to bound the variance of the conditional
+mean gives \eqref{eq:meanvar}.
+
+For completeness, condition on the graph and expand the moments
+of the sum centred at its conditional mean. In an ordered $j$-tuple
+of indices join positions with centres at distance at most $2R$,
+including repetitions. Distinct components are independent and
+a singleton gives zero. Tuples with $k$ components number at most
+$C_j N^k\mathcal B(2R)^{j-k}$ by choosing a spanning tree per
+component. Each expectation is bounded by $C_j e^{C_j R}$ by
+H\"older's inequality. After division by $(\sqrt N s)^j$, the terms
+with $k<j/2$ tend to zero. When $j$ is even and $k=j/2$, the
+components are pairs. For each pairing, summing products of pair
+covariances without requiring separation gives
+$\Var(S\mid\mathcal G)^{j/2}$, where $\mathcal G$ is the graph.
+Any additional nonzero terms contain a connection between pairs,
+so their normalized sum tends to zero by the same count.
+The conditional mean and variance bounds imply a normalized shift
+$o_{\PP}(1)$ and variance $1+o_{\PP}(1)$. Thus the moments converge
+in probability to the normal moments. Along every subsequence one
+can extract a further subsequence with almost sure convergence of
+all these moments. Since the normal law is determined by its moments,
+this proves the conditional assertion, and averaging proves the
+unconditional one.
+\end{proof}
+
+\subsection{The time path of service and production}
+
+Use the vector $B_i(t)=(Y_i(t)/\ystar,\alpha_i(t))$ in this section.
+Write $\bar B_N(t)=(\by(t)/\ystar,\bh(t))=N^{-1}\sum_i B_i(t)$ and
+$b(t)=\E_{\Tree} B_o(t)$. For a sequence $x$ let
+\[
+ [x]_{t,H}=H^{-1}\sum_{j=0}^{H-1}x(t-j)\qquad(t\ge H-1).
+\]
+For either coordinate of $\bar B_N$, test $[x]_{t,H}<d$ with
+$0<d<1$ and fixed integer $H\ge1$. The first test is at $H-1$.
+First and permanent passage have the meanings in \eqref{eq:times}
+with this test in place of the count test.
+
+\begin{theorem}\label{th:average}
+At fixed $\sigma>0$ the mean vector $b(t)$ tends to zero and
+$\sup_{t\ge0}|\bar B_N(t)-b(t)|\to0$ in probability. On every finite
+set of dates, $\sqrt N(\bar B_N-b)$ converges to a centred Gaussian
+process $Z^*$ with covariance
+\begin{equation}\label{eq:covlim}
+ \E[Z^*(t) Z^*(s)^{\mathsf T}]
+    =\sum_{\dist(o,v)\le 2t+2s+2}
+                  \Cov_{\Tree}(B_o(t),B_v(s)).
+\end{equation}
+The covariance matrix for any finite list of distinct pairs of
+dates and coordinates is positive definite. The convergence holds in the
+space of sequences with norm $\sum_{t\ge0}e^{\xi t^2}|x(t)|$ for
+some $\xi>0$.
+
+For any fixed finite list of the rolling tests, the joint law of
+their first and permanent passages converges. Use $b$ for each test,
+and at exact equality declare a hit precisely when the corresponding
+rolling coordinate of $Z^*$ is negative. In particular, for any of
+these passage times $\tau$,
+\begin{equation}\label{eq:b1mean}
+ \lim_{T\to\infty}\lim_{N\to\infty}\PP\{\tau\le T\}=1 .
+\end{equation}
+At zero noise the same limit is zero.
+\end{theorem}
+
+\begin{proof}
+We first establish finite-dimensional convergence, and then bound
+the tail of the time path. Norms in finite dimension can be taken
+to be Euclidean.
+
+\smallskip\noindent\textbf{Step 1. Gaussian fluctuations.}
+Apply \cref{lem:localclt} to a linear combination of dates up to
+$t$, of radius $2t+1$, using \eqref{eq:moment}. Expansion gives
+\eqref{eq:covlim} since two balls are disjoint beyond the stated
+distance. We verify strict positivity for a nonzero combination,
+with latest nonzero coefficients $(a_1,a_2)$ at date $t$.
+
+Condition on the graph and the past before the shocks at $t$.
+Write $S$ for the sum of the linear combinations and $\mathcal F_t$
+for the information conditioned on. With
+$D_i^*=\E[S\mid\mathcal F_t,Z_i(t)]-\E[S\mid\mathcal F_t]$, we have
+\[
+ \Var(S\mid\mathcal F_t)\ge\sum_i\E[(D_i^*)^2\mid\mathcal F_t].
+\]
+Indeed the $D_i^*$ are conditionally orthogonal and
+$\E[S D_i^*\mid\mathcal F_t]=\E[(D_i^*)^2\mid\mathcal F_t]$.
+The bound follows by expanding the conditional variance of $S-\sum_i D_i^*$.
+If $a_2=0$, the new productivity at $i$ varies $Y_i$ with positive
+conditional variance by positivity of all inputs. If $a_2\ne0$,
+consider states near equilibrium at $i$, its suppliers and their
+customers. For $Z_i$ in an interval about $z$, $Y_i=U_i$ is constant
+and each order by $i$ decreases strictly. Only its suppliers' fill
+fractions can vary in the sum. They are all nondecreasing in $Z_i$,
+and a supplier is strictly rationed on the interval with positive
+probability, by taking its productivity small. Thus the single-mark
+conditional expectation varies strictly. Such opening states have
+positive probability on a tree ball by taking finitely many past
+marks near $z$. Each centre with a sufficiently large fixed tree
+ball contributes the same strictly positive expected projection
+variance. Dividing by $N$ and using \cref{lem:balls,lem:localclt}
+proves positive definiteness and the Gaussian limit.
+
+\smallskip\noindent\textbf{Step 2. Control of all later dates.}
+With high probability every vertex satisfies the depth condition
+for \cref{th:log} through $s_N$, and at most $N^{o(1)}$ centres fail
+the tree test of radius $2s_N+1$ by \cref{lem:balls}. On these graphs,
+for $t\le s_N$, uniformly in $i$,
+\begin{equation}\label{eq:smallmom}
+ \E(|B_i(t)|^2\mid\mathcal G)\le C e^{-c_1t^2}.
+\end{equation}
+Indeed apply \cref{th:log} with $\delta=\lambda/2$ and bound the
+exceptional part by Cauchy--Schwarz and \eqref{eq:moment} with $p=4$.
+The bound also holds on $\Tree$ at all dates. In particular $b(t)\to0$.
+The conditional bias of $\sqrt N(\bar B_N(t)-b(t))$ has norm at most
+$C N^{-1/2+o(1)}e^{-c_1t^2/2}$. Its conditional variance in each
+coordinate is at most $C\mathcal B(4t+2)e^{-c_1t^2}$ by independence
+outside the indicated radius. These bounds give summable expected
+norms after multiplication by $e^{\xi t^2}$ for small $\xi>0$,
+also for $Z^*$.
+
+For $t>s_N$, \eqref{eq:uniformlog} bounds both physical flows by
+$e^{-\lambda t^2/2}$ simultaneously with high probability, so the
+remaining weighted sum even after multiplication by $\sqrt N$
+tends to zero in probability. This proves uniform convergence in
+probability of the unscaled averages. Each finite-economy path lies
+almost surely in the weighted space by the fixed-graph conclusion
+after \cref{th:log}. Truncation to finitely many coordinates therefore
+proves the asserted distributional convergence there.
+
+\smallskip\noindent\textbf{Step 3. Passage.}
+Since $b(t)\to0$, with probability tending to one all the tests are
+satisfied beyond a sufficiently large fixed date. On the remaining
+dates the strict inequalities away from ties are decided by uniform
+convergence. At a tie the limiting rolling Gaussian has positive
+variance by Step 1, so simultaneous sign tests have boundary of
+probability zero. This proves the joint rule and \eqref{eq:b1mean}.
+At zero noise the reference path is constant.
+\end{proof}
+
+\input{fluctuations}

@@ -1,0 +1,79 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[a4paper,11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[left=28mm,right=28mm,top=25mm,bottom=25mm,a4paper]{geometry}
+\usepackage{mathtools,amsthm,amssymb,booktabs,microtype}
+\usepackage{aliascnt,flafter}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks,pdfauthor={Haibo Lu},pdftitle={The timing and extent of systemic shortages in production networks with inventories}]{hyperref}
+\usepackage[capitalize,noabbrev]{cleveref}
+% Keep theorem destinations and page labels with their printed headings.
+\makeatletter
+\newcommand{\deferstatementlink}[1]{%
+  \let\Hy@raisedlink\savedstatementlink
+  \AddToHookNext{para/begin}{\Hy@raisedlink{#1}}}
+\AddToHook{cmd/@thm/before}{%
+  \let\savedstatementlink\Hy@raisedlink
+  \let\Hy@raisedlink\deferstatementlink}
+\AddToHook{cmd/deferred@thm@head/after}{\leavevmode\ignorespaces}
+\makeatother
+\newtheorem{theorem}{Theorem}[section]
+\newcommand{\theoremkind}[3]{%
+ \newaliascnt{#1}{theorem}%
+ \newtheorem{#1}[#1]{#2}%
+ \aliascntresetthe{#1}%
+ \crefname{#1}{#2}{#3}%
+ \Crefname{#1}{#2}{#3}}
+\theoremkind{lemma}{Lemma}{Lemmas}
+\theoremkind{proposition}{Proposition}{Propositions}
+\theoremkind{corollary}{Corollary}{Corollaries}
+\theoremstyle{definition}
+\theoremkind{definition}{Definition}{Definitions}
+\numberwithin{equation}{section}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sups}{\mathcal S}
+\newcommand{\cust}{\mathcal C}
+\newcommand{\Tree}{\mathcal T}
+\newcommand{\ystar}{y_*}
+\newcommand{\lowk}{\underline\kappa}
+\newcommand{\highk}{\overline\kappa}
+\newcommand{\highb}{\overline b}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\hit}{\tau_{\mathrm h}}
+\newcommand{\per}{\tau_{\mathrm p}}
+\newcommand{\bh}{\bar\alpha_N}
+\newcommand{\by}{\bar Y_N}
+\newcommand{\dist}{\operatorname{dist}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\title{The timing and extent of systemic shortages in production networks with inventories}
+\author{Haibo Lu\\[2pt]\normalsize Shanghai Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\input{introduction}
+\input{model}
+\input{transport}
+\input{breadth}
+\input{intensity}
+\input{averages}
+\input{transition}
+\input{concentration}
+\input{aggregate-risk}
+\input{intervention}
+\input{evidence}
+\input{discussion}
+\appendix
+\input{return}
+\input{bottlenecks}
+\input{stability}
+\input{deep}
+\input{sampling}
+\input{references}
+\end{document}

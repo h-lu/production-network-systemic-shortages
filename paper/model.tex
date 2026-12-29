@@ -1,0 +1,237 @@
+\section{Production, orders and the extent of a shortage}\label{sec:model}
+
+Household orders compete with requests for intermediate goods at every supplier.
+We start from the timing in Martin et al.\ \cite[\S2, (1)--(8)]{M2} and specify
+the graph law and opening balance sheet. Equation (4) there suppresses the
+date of productivity in the order. We use the dated formula in
+\cite[(B4)]{M1} and \cite[(C4)]{M2}.
+
+\subsection{The physical flows}
+
+A firm needs one input from each of $K$ distinct suppliers. It uses the
+inventories on hand when the period opens. An order placed today can help
+production from the next period on.
+
+\begin{definition}\label{def:network}
+For integers $N>K\ge2$ with $K$ fixed as $N$ varies, draw a
+uniform simple directed graph on $N$
+labelled firms, with $K$ incoming and $K$ outgoing arcs per vertex.
+There are no loops. Opposite arcs are allowed. Write $\mathcal G$
+for this graph, which stays fixed.
+Write $j\to i$ if $j$ belongs to the supplier set $\sups(i)$ of $i$,
+or equivalently $i$ belongs to the customer set $\cust(j)$ of $j$.
+At dates $t=0,1,\ldots$ put
+\[
+ Z_i(t)=z\exp\{\sigma \xi_i(t)-\sigma^2/2\},
+ \qquad \xi_i(t)\ \text{independent standard normals},
+\]
+independently of the graph. The mean productivity $z$ and the household
+order $c$ per firm are positive, $\sigma\ge0$, and the labour bound is
+$L\in(0,\infty]$. Let $r\in(0,1)$ be the fraction of stocks retained,
+$w\in(0,1)$ the weight of the new forecast, and $q=1-w$. In the notation
+of \cite[(3), (8)]{M2}, we use common $r=1-\psi$ and $w=\omega$.
+
+At opening, $U_i$ denotes planned output, $G_i$ finished goods, and
+$S_{ij}$ the stock of input $j$ held by $i$. With $b_i=1+\kappa_i$
+for the desired buffer $\kappa_i$, define the least input stock, capacity
+and realized production by
+\begin{equation}\label{eq:cap}
+ m_i=\min_{j\in\sups(i)}S_{ij},\qquad
+ P_i=Z_i\min\{L,m_i\},\qquad Y_i=\min\{U_i,P_i\}.
+\end{equation}
+Orders, demand and the common fraction filled at $j$ are
+\begin{equation}\label{eq:orders}
+ O_{ij}=\pos{b_iU_i/Z_i-S_{ij}},\quad
+ D_j=c+\sum_{i\in\cust(j)}O_{ij},\quad
+ \alpha_j=\min\{1,(Y_j+G_j)/D_j\}.
+\end{equation}
+Deliveries to $i$ are $X_{ij}=\alpha_j O_{ij}$ and household deliveries
+of good $j$ are $C_j=c\alpha_j$. A prime denotes the following opening.
+The update is
+\begin{align}
+ S_{ij}'&=r(S_{ij}-Y_i/Z_i+X_{ij}),&
+ G_i'&=r\pos{G_i+Y_i-D_i},\label{eq:stocks}\\
+ U_i'&=qU_i+wF_i,&
+ F_i&=\min\{P_i,\pos{D_i-G_i}\}.\label{eq:plan}
+\end{align}
+\end{definition}
+
+The two appearances of labour in \eqref{eq:cap} and \eqref{eq:plan}
+use the same $L$. The discussion after (2) in \cite{M2} treats
+labour as nonbinding. We represent that case by $L=\infty$.
+Figures B1 and B2 there specify $L=1$ and $L=6$ respectively.
+With unbounded shocks a finite cap can bind even if it is slack
+at the opening equilibrium.
+
+In particular $F_i$ can exceed $Y_i$. A high-capacity supplier facing
+a surge of orders may increase tomorrow's plan far beyond today's sales.
+
+The reference policy sets $\kappa_i(t)=\kappa_0$ throughout. We use the
+slack equilibrium \cite[(11)--(14)]{M2}. Assume
+\begin{equation}\label{eq:opening}
+ h=\frac{K(1+(1-r)\kappa_0)}{z}<1,\qquad
+ r\kappa_0>1,\qquad zL>\ystar=\frac{c}{1-h}.
+\end{equation}
+All comparisons start from
+\begin{equation}\label{eq:initial}
+ U_i(0)=\ystar,\qquad G_i(0)=0,\qquad S_{ij}(0)=r\kappa_0\ystar/z .
+\end{equation}
+With $Z_i=z$ the reference orders are $(1+(1-r)\kappa_0)\ystar/z$.
+Demand equals $\ystar$, all orders are met and the state repeats.
+Thus under full service the fraction $1-h$ of normal gross output goes
+to households. Increasing $\kappa_0$ within \eqref{eq:opening} increases
+the production needed to replace depreciated inputs.
+
+We also ask which conclusions hold simultaneously for all arrays
+\begin{equation}\label{eq:choices}
+ \lowk\le\kappa_i(t)\le\highk,\qquad
+ r\lowk>1,\qquad \lowk\le\kappa_0\le\highk<\infty .
+\end{equation}
+The endpoints are fixed. A change leaves existing stocks and plans
+intact. The probabilistic bounds described as uniform use a common
+event on which the assertion holds for every such array. This covers
+decisions based on observed conditions. It imposes no information
+or optimality interpretation on the other arrays. In particular,
+\eqref{eq:opening} is required at the inherited opening only.
+
+Two elementary inequalities will be used frequently. For every input,
+\begin{equation}\label{eq:input}
+ r\alpha_j\kappa_i U_i/Z_i\le S_{ij}'\le
+ r\max\{S_{ij},b_iU_i/Z_i\},\qquad U_i(t)\ge q^t\ystar.
+\end{equation}
+Indeed $Y_i/Z_i\le\min\{S_{ij},U_i/Z_i\}$. Before depreciation the
+remainder with no delivery is nonnegative and with full delivery is
+at least $\kappa_i U_i/Z_i$. Interpolating gives the lower bound.
+Dropping consumption gives the upper bound. In particular, $Y_i$ and
+$C_i$ stay strictly positive at every finite date.
+
+The same definitions apply on the infinite tree $\Tree$ rooted at $o$,
+with one direction on each edge, $K$ incoming and $K$ outgoing
+arcs at each vertex and underlying degree $2K$.
+Under the reference policy, the opening state at a vertex at date $t$
+depends only on the ball of radius $2t$ and its marks. Indeed the orders
+of a supplier's other customers enter one update. Including $\alpha_i(t)$
+requires at most radius $2t+1$. This constructs every finite history on
+$\Tree$ without a boundary condition at infinity.
+
+\subsection{The last firms above a cutoff}
+
+A small positive output at a single firm rules out the simultaneous
+collapse test if it exceeds the prescribed cutoff. To vary the extent
+of loss separately from the cutoff, we rank the firms by what they
+produce or what they deliver.
+
+\begin{definition}\label{def:rank}
+For $B_i=Y_i,C_i,\min(Y_i,C_i)$ or $\max(Y_i,C_i)$ put
+$A_B(t,d)=\#\{i:B_i(t)\ge d\}$. For $1\le m\le N$ and $0<d<c$ set
+\begin{align}
+ \hit(B,m,d)&=\inf\{t:A_B(t,d)<m\},\notag\\
+ \per(B,m,d)&=\inf\{t:A_B(s,d)<m\ \text{for every }s\ge t\}.
+ \label{eq:times}
+\end{align}
+These are first and permanent passage of the $m$th largest value
+strictly below $d$. Write $A_-$ and $A_+$ for the counts using the
+minimum and maximum of the two flows.
+\end{definition}
+
+For a fixed flow $B$ and cutoff $d$, let $h_i$ be the first date
+with $B_i<d$ and $p_i$ the first date from which $B_i$ stays below
+$d$ forever. Then
+\[
+ \hit(B,N,d)=\min_i h_i\le\max_i h_i
+ \le \hit(B,1,d)\le\per(B,1,d)=\max_i p_i .
+\]
+The event $\max_i h_i\le T$ means every firm has crossed by $T$,
+possibly on different dates. A rank-one hit requires all firms below
+$d$ on the same date. For $m>1$ the identities of the fewer than $m$
+firms still at or above $d$ can change even after permanent passage.
+
+The source test uses $B=Y$, $m=1$ and $d=10^{-10}$ with permanent
+passage \cite[\S4, Fig.~B1]{M2}. To see how a first hit can be
+reversed, take the reference policy with $K=c=6$, $z=18$,
+$r=q=0.9$, $\kappa_0=2.6$ and $L=1$. At \eqref{eq:initial},
+$U_i=300/29$, $G_i=0$ and $S_{ij}=39/29$. With $Z_i=10^{-12}$
+everywhere, $P_i=10^{-12}$ and $D_i\ge6$, so $Y_i=F_i=10^{-12}$.
+Each firm uses one unit of each input. Hence
+\[
+ S_{ij}'\ge 0.9(39/29-1)=9/29,\qquad
+ U_i'=270/29+10^{-13}\in(9,10).
+\]
+With $Z_i'=200$ everywhere, $P_i'\ge 200(9/29)>10$ and
+$3.6U_i'/200<9/29$. Thus all orders for inputs vanish,
+$Y_i'=U_i'>9$ and households receive all six units of each good.
+These strict margins give an open set of productivities with a hit
+and full recovery of household service, of positive probability for
+$\sigma>0$.
+
+More generally, on a fixed finite graph at positive noise, from
+any finite history starting at \eqref{eq:initial}, there is positive
+probability of future recovery.
+First choose productivities so small, date by date, that every capacity
+is below $d/2$. Plans then fall below $d$, and finished goods drain to
+zero. The period of low output can be prolonged arbitrarily. Next choose
+all productivities sufficiently large at each date to make orders vanish,
+capacities exceed $c$ and all inputs retain positive remainders. The plans
+now approach $c$ from below and $C_i=Y_i=U_i$. A finite sequence suffices
+to exceed $d$ everywhere. By continuity and full support, the construction
+has positive probability under the reference policy. The argument
+also works after a fixed change of target satisfying \eqref{eq:choices},
+since a sufficiently large productivity still makes every order zero.
+Thus a spell of any finite length is compatible with later recovery.
+
+Many firms have disjoint neighbourhoods of influence over a fixed
+horizon $T$. We can therefore bound even the probability of
+$\max_i h_i\le T$ for $B_i=\min(Y_i,C_i)$, an event containing
+every simultaneous hit of either flow by $T$.
+
+\begin{proposition}\label{prop:b1}
+Under the reference policy, fix $0<d<c$, $0\le\sigma<\infty$ and
+a finite horizon $T$. Conditional on any admissible graph,
+the probability that every firm
+has had $\min(Y_i,C_i)<d$ at some date through $T$ is at most
+$e^{-c_T N}$ for some $c_T>0$. In particular for either passage in
+\eqref{eq:times} and any $m_N=o(N)$,
+\begin{equation}\label{eq:b1}
+ \lim_{T\to\infty}\lim_{N\to\infty}\PP\{\tau(B,m_N,d)\le T\}=0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+At equilibrium the two quantities exceed $d$. By continuity and
+finiteness of the rooted ball types, keeping all productivities through
+$T$ in a common neighbourhood of $z$ within distance $2T+1$ suffices
+at a centre, with probability at least $p_T>0$. A ball of radius $l$
+contains at most $\mathcal B(l)=(2K+1)^{l+1}$ firms. Greedy deletion of
+balls of radius $4T+2$ gives at least $N/\mathcal B(4T+2)$ centres with
+disjoint tests. The probability of no success is exponentially small,
+as is the probability of fewer than $m_N$ successes by the binomial
+tail bound.
+\end{proof}
+
+The conclusion of \eqref{eq:b1} depends on the order of limits. To give
+the alternative scale, fix $d_0\in(0,c)$ and a fraction $\rho\in(0,1)$.
+All parameters including $\sigma>0$ are fixed in the following theorem.
+The constants in the order bounds are independent of the rank and cutoff.
+
+\begin{theorem}\label{th:rank}
+Under \eqref{eq:opening}--\eqref{eq:initial} at fixed $\sigma>0$,
+let $1\le m_N\le\rho N$, $0<d_N\le d_0$, and write
+\[
+ l_N=\log(N/m_N),\qquad u_N=\log(d_0/d_N).
+\]
+If $l_N+u_N\to\infty$, then with high probability, uniformly over
+\eqref{eq:choices} and the four choices of $B$,
+\begin{equation}\label{eq:rank}
+ c_1\sqrt{l_N+u_N}\ \le\ \hit(B,m_N,d_N)
+ \ \le\ \per(B,m_N,d_N)\ \le\ c_2\sqrt{l_N+u_N}
+\end{equation}
+for some $0<c_1<c_2<\infty$. If $l_N=o(u_N)$ and $u_N\to\infty$,
+both times divided by $\sqrt{u_N/\lambda}$ tend to one in probability,
+uniformly in the same sense, where $\lambda=-\frac12\log q$.
+\end{theorem}
+
+At a fixed cutoff, allowing $N^\beta$ firms to remain active,
+$0<\beta<1$, leaves a time of order $\sqrt{(1-\beta)\log N}$.
+Allowing $N/\log N$ leaves only order $\sqrt{\log\log N}$. At a
+sufficiently low cutoff the leading term depends on the inertia of
+plans. We prove \cref{th:rank} in \cref{sec:intensity} after deriving
+the two different probability estimates behind it.

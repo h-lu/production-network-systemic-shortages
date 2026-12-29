@@ -1,0 +1,279 @@
+\begin{abstract}
+We study the inventory model of Martin, Moran, Panja and Bouchaud on
+random directed $K$-regular networks of $N$ firms, starting at a slack
+equilibrium with $K\ge2$ fixed. At fixed positive lognormal volatility,
+we prove that first and permanent passage of the $m$th largest output or
+household delivery below a fixed small cutoff both take order
+$\sqrt{\log(N/m)}$ with high probability for $1\le m=o(N)$.
+Taking population to infinity before time gives probability zero for
+simultaneous collapse and one for sustained loss of average service.
+At the reference calibration, permanent passage of maximum output
+below $10^{-10}$ by date $\lfloor\sqrt{\log N}\rfloor$ has probability
+one half at three distinct volatility scales. At $\lfloor N^\nu\rfloor$
+with fixed $\nu>0$, every midpoint has order $1/\sqrt{\log N}$.
+For most $t\in[N^{3/2},2N^{3/2}]$ and every midpoint for $t$, total
+household deliveries at $t$ have variance of order $N^2$ over graphs and shocks.
+Higher targets can lower current service and raise next-period output.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+When a supplier rations goods in proportion to orders, its industrial
+customers receive fewer inputs than they requested and households
+take home less of its good. The next response is less direct.
+A customer constrained by missing inputs may revise its own plan
+down and compete less strongly for the next delivery. Could that adjustment prolong a
+shortage as it passes from firm to firm?
+
+Martin, Moran, Panja and Bouchaud \cite{M1,M2} study this question
+in a network with complementary inputs, perishable inventories and
+proportional rationing. They report a rapid rise in simulated crash
+frequency with the size of independent productivity shocks. They
+ask whether, as the number of firms grows, a critical shock amplitude
+separates economies that sustain production from those that collapse
+\cite[(65)]{M1}, \cite[(B1)]{M2}. Their definition of a crash requires
+all outputs to fall below $10^{-10}$ and stay there forever
+\cite[\S4, following (19)]{M2}. The last few producers are thus decisive.
+A household receiving a small fraction of its usual basket may see
+a crisis much earlier.
+
+We study the original discrete-time equations. Each of $N$ firms
+has a fixed number $K\ge2$ of essential suppliers and the same number
+of customers on a uniform simple directed regular graph. Productivities
+are independent across firms and dates, lognormal with fixed mean and
+log standard deviation $\sigma$. Production uses opening stocks.
+Firms order against current productivity and revise their plans by
+exponential smoothing. The economy starts at the homogeneous equilibrium
+with slack inputs and labour at mean productivity. We distinguish
+a first passage, observable from a completed record, from the first
+date of a permanent shortfall.
+
+\subsection{Extent, depth and timing}
+
+For fixed $\sigma>0$, our answer depends on how many firms must
+remain active to avoid a crisis. Rank firms by current production,
+or by deliveries to households, and fix a positive cutoff smaller
+than the household order per good. We prove that for any sequence
+$1\le m=o(N)$ the first and permanent passages of the $m$th largest
+value below the cutoff both take order
+\[
+                        \sqrt{\log(N/m)}
+\]
+with probability tending to one. The bounds even allow a common
+choice of exceptional events for a range of inventory policies.
+Firms may vary how much stock they seek within fixed bounds leaving
+slack at the lower endpoint. They continue to use the same production,
+ordering, rationing and revision equations.
+
+The proposed transition in \cite[(B1)]{M2} takes $N$ to infinity at a
+fixed horizon before extending the horizon. For the all-firm event
+under our assumptions, the resulting probability is zero at every
+fixed finite amplitude.
+At a fixed horizon many disjoint neighbourhoods can stay close to
+normal operation. Martin et al.\ anticipate eventual failure in
+the reverse order of limits \cite[Appendix B, just before (B1)]{M2}.
+We prove this for every positive amplitude. At zero noise both
+limits are zero from our opening. At positive noise the only
+invariant probability on each fixed graph assigns mass one to
+the zero state. To handle arbitrarily
+large plans and nonbinding labour, we show how demand from outside
+a production cycle can divert supplies away from firms on the cycle.
+
+For a test of average output or average household fill,
+at every positive amplitude the probability of sustained loss below
+any fixed fraction of normal service tends to one even in the
+size-first limit. At zero noise the equilibrium persists. A joint
+Gaussian limit for the paths of the averages resolves ties with
+exact threshold values.
+
+Why do these two tests give different answers? When planned input use
+is small relative to the fixed household order, the buyer can obtain
+only a small share of a distressed supplier's goods. We show that a shortage can persist for a
+geometrically increasing number of periods as it moves down a
+suitable path. Many such paths reach each buyer. Conversely, when
+an exceptionally large order coincides with high supplier capacity,
+the supplier can build up a reserve of finished goods. This produces
+enough firms still serving households to give the lower time bound.
+Both arguments work with the competing orders from the rest of
+the graph present.
+
+There is a second scale below the ordinary operating range.
+Let $q$ be the weight on yesterday's plan in today's revision.
+At a typical firm on the infinite tree the plan decays like a
+random constant times $q^t$. Under the fixed reference policy
+the firm eventually exhausts the same input every period.
+Output and deliveries have logarithms
+asymptotic to $\frac12 t^2\log q$. We combine a deviation estimate
+for these logarithms with the count of operating firms to allow
+the cutoff and the rank to vary together.
+
+\subsection{Volatility and decisions about stocks}
+
+For the parameters of \cite[Fig.~B1]{M2}, keep the original inventory
+target fixed and allow $\sigma$ to vary with $N$. For either passage
+of rank $m$ below a fixed cutoff as in \cref{th:scale}, let
+$l=\log(N/m)\to\infty$. For sufficiently large $D$ and small
+$c_0>0$, suppose $D/\log N\le\sigma^2\le c_0^2 l$. Then with
+high probability the count passage time has order
+\[
+                     \sigma^{-2}+\sigma\sqrt l .
+\]
+The first term describes the delay at weak noise. The second
+reflects exceptional histories that keep production going. When
+$0<\sigma^2\log N$ is sufficiently small, the waiting time is
+between two exponentials in $1/\sigma^2$ with high probability at
+cutoff $10^{-10}$ (\cref{cor:exponential}). At very large
+dispersion most productivities are small because their mean is
+held fixed. Call $\sigma$ a midpoint for a test and date $T$ if the
+probability of passage by $T$ equals one half. If $T/l^{1/3}\to\infty$
+and $T/l\to0$, there is at least one midpoint on each of three
+distinct scales. For $T=\lfloor N^\nu\rfloor$, $\nu>0$, every midpoint
+has order $1/\sqrt{\log N}$ (\cref{th:midpoints}). In particular,
+for the source crash test even $T=N$ gives vanishing midpoints.
+Thus the positive centre fitted in \cite[(B2)]{M2} cannot persist
+along this sequence under our graph and opening conventions, although
+$T/N^{3/2}\to0$.
+
+We also locate a short interval of widespread loss when noise
+tends to zero with $\sigma^2\log N\to\infty$. For any fixed
+fraction strictly between zero and one, the share of firms meeting
+both an output and a delivery standard falls below that fraction
+within a bounded number of dates of a deterministic time of order
+$\sigma^{-2}$. Both economy-wide averages fall below their standards
+in the same interval with high probability.
+These tests use sufficiently long fixed windows and the service
+levels in \cref{th:window}.
+
+Let $S$ be total output or total household deliveries at date $t$.
+At fixed positive volatility, $\lim_{N\to\infty}\Var(S)/N$ tends
+to zero as $t\to\infty$ (\cref{prop:relative}). Near the transition
+the same limit can grow at least linearly in $t$ while mean service
+per firm stays bounded away from zero. For each flow and each fixed
+$0<\varepsilon<1$, at least $(1-\varepsilon)n$ dates $t\in[n,2n]$
+admit such an amplitude $\sigma\asymp t^{-1/2}$ for large $n$.
+The amplitude can depend on the flow and date. The lower bound
+follows from a score inequality, can depend on $\varepsilon$ and carries over
+to finite networks for $t=o(\log N)$ (\cref{th:peak}).
+
+Relative fluctuations can grow even as absolute fluctuations
+decline at fixed positive volatility. For either flow, consider the
+large-population limit of its aggregate coefficient of variation
+divided by that of total productivity. The logarithm of this limit
+has order $t$ for sufficiently small positive volatility and
+order $t^2$ at the fitted amplitude $0.7833$.
+
+At the smaller amplitudes relevant for polynomial horizons,
+$0<\sigma^2\log N\le D_0$ for a fixed $D_0$. On a given history, once fewer
+than $m=o(N)$ firms still produce and deliver at least $10^{-10}$
+units, both flows at every firm fall permanently below that cutoff
+within $O(1+\log m)$ dates with high probability. The rolling
+service tests and the count tests occur within $O(\log N)$ dates
+of each other with high probability for sufficiently long fixed
+windows (\cref{th:spread}). Yet different
+histories at the same noise level can still be far apart. We compare
+totals at a common date across draws of the graph and the shocks. For
+$N(\log N)^2=o(T)$ and $T\le N^p$ with fixed $p>1$, outside $o(T)$ dates
+in $[T,2T]$, both totals have variance of order $N^2$ at
+\emph{every} amplitude for which the probability of one of these
+passages by that date stays away from zero and one
+(\cref{th:macrorisk}). This includes all midpoints for that date.
+The exceptional dates are common to the amplitudes.
+
+How much can changing an inventory instruction accomplish? We show
+that even a buyer placing a larger order can receive less under a
+general increase in targets. Whether that loss reduces next production depends on
+other inputs and on remaining labour and plan capacity. At the
+reference opening with the labour bound of Figure~B1 in \cite{M2},
+we can also determine the aggregate response. With high probability,
+simultaneously for volatilities from $0$ to $0.8$ and increases
+from $2.6$ to any buffer in $(2.6,3.8]$, mean household fill falls
+immediately and mean production rises at the next date
+(\cref{th:gain}). In 8,192 paired histories with $N=750$
+and $\sigma=0.7833$, the immediate changes to buffers $3$ and $3.8$
+gave five and zero sampled first hits of the all-output cutoff
+$10^{-10}$ by date 249, respectively. Mean household fill over
+dates $0$--$249$ was $3.30$ percentage points lower at $3.8$.
+Recovery remains possible after a hit, so these counts leave the
+ordering of permanent crash probabilities open.
+
+\subsection{Related mechanisms}
+
+The distinction between supply failure and reliability of relationships
+matters for the interpretation of a threshold. Elliott, Golub and
+Leduc \cite[Proposition~1]{EGL} obtain a discontinuity in reliability
+as production depth grows with at least two input types and at least
+two possible suppliers per type. Acemoglu and Tahbaz-Salehi
+\cite[Proposition~2]{ATS} exhibit a jump in the length of an
+equilibrium supply chain as a fixed cost changes. Kopytov et al.\
+\cite[Propositions~1--3]{KMT} study how risk changes input choice
+in a competitive model with an efficient equilibrium. Here the links
+are fixed and each input has a single source. Duration is an outcome
+of repeated physical transactions on those links.
+
+Ferrari \cite[Propositions~3--4]{Fer} relates sectoral growth
+volatility to position in a supply chain with inventories and a
+common shock to final demand. Here household orders stay fixed.
+Proportional allocation between firms and final users also enters
+the dynamic input--output model of Pichler et al.\ \cite[(13)--(14)]{P}.
+In a chain without stocks or substitutes, the smallest capacity
+determines throughput at sufficiently high demand
+\cite[(7)--(8)]{FB}, \cite[\S III.1, following
+(10)]{Hur}. Hur et al.\ also consider storage and substitutes.
+Here a firm's stocks and plan depend on its past orders and receipts.
+Sanabria \cite[abstract]{San} studies network clearing with newsvendor
+targets and strategic order inflation under rationing. Here firms
+follow a prescribed order rule. Raising a common stock target changes
+both future demand for materials and the production needed to replenish them.
+
+The closest comparison is with Martin et al.\ \cite[\S5 and
+Appendices C--E]{M2}. Their high-perishability analysis and
+rare-event calculation relate extreme productivities and missed
+deliveries to the behaviour of a common plan
+\cite[(37)--(44), (E1)--(E7), (E12)--(E14)]{M2}. At fixed degree
+the orders of competing customers fluctuate, and the same supplier
+can constrain many successive production dates. We retain those
+orders and opening inventories. Their \S5.5 allows substitutes and
+\S6.2 studies a cost-driven buffer choice in a reduced setting.
+We ask how far varying a buffer can protect service with the
+original fixed suppliers. The comparison does not assign firms
+a profit objective.
+
+Our probabilistic estimates also have precedents in the study of
+local interactions on sparse graphs. For continuous discrete-time
+updates under their Assumption A, Lacker, Ramanan and Wu
+\cite[Theorem~3.6]{LRW} show that local weak convergence in
+probability of the marked graphs gives convergence of empirical
+trajectory measures to the law at the limiting root. Backhausz,
+Szegedy and Vir\'ag \cite[\S1]{BSV} bound correlations between
+two local observations on large-girth undirected regular graphs,
+independently of the observation radius once the girth condition
+holds. Here the orders travel in the opposite direction to the
+goods. We give direct estimates for the resulting directed
+neighbourhoods, including the variance of an average over a
+single generation of suppliers. The control of later dates uses
+the response of plans to dwindling supplies.
+
+\paragraph{Organization.}
+\Cref{sec:model} gives the equations and the rank theorem.
+\Cref{sec:transport,sec:breadth} establish the two probability
+bounds for continued operation. \Cref{sec:intensity} connects
+them to low cutoffs. \Cref{sec:averages} treats aggregate risks
+and the time path of service. \Cref{sec:transition,sec:concentration}
+locate the finite-horizon transitions and the associated fluctuations.
+\Cref{sec:long} relates the last producers to aggregate risk at
+long horizons. \Cref{sec:intervention,sec:evidence} study inventory
+decisions and \cref{sec:discussion} discusses their limits. The
+appendices treat return from large states, the moments of the two
+flows, stability near the opening, local depletion and sampling.
+
+\paragraph{Conventions and notation.}
+Dates are nonnegative integers, $\pos{x}=\max(x,0)$,
+$\inf\varnothing=\infty$, and logarithms are natural. Distance is
+measured in the underlying undirected graph. Probability includes
+both the graph and the shocks unless we condition explicitly. With
+high probability means with probability tending to one as $N\to\infty$.
+We write $f\asymp g$ for positive quantities bounded by constant
+multiples of one another and $f\ll g$ for $f/g\to0$. Constants such
+as $C,c_1,c_2$ may change between occurrences. They can depend on
+fixed model parameters and stated bounds but are uniform in the
+varying parameters of each assertion.

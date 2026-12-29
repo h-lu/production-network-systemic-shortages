@@ -1,0 +1,365 @@
+\section{How many firms can continue to supply households?}\label{sec:breadth}
+
+To count firms in a finite economy we need two kinds of neighbourhood.
+For an upper bound on supply, each firm needs one branch where
+\cref{lem:tree} applies. For a lower bound, we need many disjoint
+neighbourhoods in which to build stocks. Throughout this section the
+opening is \eqref{eq:initial} unless indicated otherwise.
+
+\subsection{The graph and the future after a deep contraction}
+
+The graph estimates below also control the effect of short cycles
+on aggregate fluctuations. All distances ignore the directions, but
+a reciprocal pair counts as two edges in testing for a tree.
+
+\begin{lemma}\label{lem:balls}
+There is an $\eta>0$ such that with high probability every vertex
+has a supplier with a full incoming tree of depth $\lfloor\eta\log N\rfloor$
+excluding that vertex. If $Z_R^*$ is the number of centres without
+a tree neighbourhood of radius $R=o(\log N)$, then
+$\E (Z_R^*)^2\le Ce^{CR}$.
+\end{lemma}
+\begin{proof}
+Pair $NK$ outgoing stubs uniformly to $NK$ incoming stubs. Each simple
+graph without loops has $(K!)^{2N}$ representations. To see that
+conditioning costs a bounded factor, count forbidden patterns in
+the pairing. There are $NK^2$ possible single loops and
+$2N(N-1)\binom K2^2$ possible pairs of parallel arcs between distinct
+vertices, with the stubs specified. For $e$ distinct compatible prescribed
+pairs the probability is $1/(NK)_e$, where $(x)_e=x(x-1)\cdots(x-e+1)$.
+For fixed $k$ the contribution of vertex-disjoint patterns to the
+$k$th factorial moment of the forbidden count tends to
+$(K+(K-1)^2/2)^k$ by this formula. Distinct overlapping patterns
+contribute $O(N^{-1})$. Indeed the first overlap in a connected
+collection adds more edges than new vertices, even for a third parallel
+arc. Every subsequent pattern adds at least as many edges as new
+vertices. A pattern union on $v$ vertices has $O(N^v)$ labellings
+and only boundedly many stub choices. Inclusion--exclusion truncated
+at successive odd and even orders thus gives probability
+$\exp(-K-(K-1)^2/2)+o(1)$ of no forbidden pattern.
+
+Explore a ball by pairing incident stubs, including those at its
+boundary. Write $B=\mathcal B(R+1)$. At most $CB$ pairs are exposed,
+each with conditional probability at most $CB/N$ of reaching a
+discovered vertex while $B=o(N)$. The bounds for one and for two
+or more such collisions are respectively
+\begin{equation}\label{eq:collisions}
+ CB^2/N,\qquad CB^4/N^2 .
+\end{equation}
+They remain valid with different constants after conditioning on
+simplicity. The same two-collision bound holds for simultaneous
+exploration from two fixed distinct centres, both marked discovered
+at the start. If both balls contain a cycle, there must be two
+collisions, either separate cycles or a meeting of the explorations
+and a cycle. This proves the second moment assertion by summing
+over centre pairs.
+
+At radius $\lfloor\eta\log N\rfloor+1$ for small $\eta$, a union
+bound excludes two collisions at any one centre with high probability.
+In a connected ball with at most one excess edge, exploring incoming
+arcs from the centre can meet a previously reached vertex at most
+once. Discard the first-level branch from which that arc was explored.
+Every remaining branch is complete and has distinct vertices. Since
+$K\ge2$, at least one branch remains.
+\end{proof}
+
+Let $V(t)$ be the maximum of all $W_i(t)$ and $S_{ij}(t)$.
+It is important to control an infinite future, since a later high
+productivity can restore production after any finite spell.
+
+\begin{lemma}\label{lem:future}
+For all sufficiently large integers $T$, if $V(T)\le e^{-aT/2}$ and
+$|\log Z_i(s)|\le as/32$ for every $i$ and $s\ge T$, then
+\begin{equation}\label{eq:later}
+ V(s)\le e^{-as/4}\qquad(s\ge T).
+\end{equation}
+There are constants $A,D_0$ such that if $0<\sigma\le\Sigma$ and
+$\sigma^2\log N\ge D_0$, both hypotheses and
+$\max_i H_i(T)\le e^{aT/4}$ hold with high probability at
+\begin{equation}\label{eq:global}
+ T=\left\lceil A\big(\sigma^{-2}+\sigma\sqrt{\log N}\big)\right\rceil .
+\end{equation}
+These statements are uniform over \eqref{eq:choices}.
+\end{lemma}
+\begin{proof}
+Assume \eqref{eq:later} through $s-1$. By \eqref{eq:product},
+$X_{ij}(u)\le C e^{-15au/32}$ for $T\le u<s$. The three geometric
+sums used in \eqref{eq:filter}, now starting at $T$, give
+$S_{ij}(u)\le Ce^{-15au/32}$ and $W_i(u)\le Ce^{-14au/32}$
+through $s$. This proves the induction for large $T$.
+
+The probability of any violation of the mark bounds is at most
+$CN e^{-c_1 T^2/\sigma^2}$ by summation of Gaussian tails.
+Choose $A$ large, then $D_0$ large so that \eqref{eq:depth} at
+\eqref{eq:global} fits within \cref{lem:balls}. Here
+$\sigma^{-2}\le(\log N)/D_0$, $\log(T+2)=O(\log\log N)$ and
+$T\to\infty$ uniformly. By \cref{lem:tree} and another union bound
+all $H_i(T)\le e^{aT/4}$ with high probability. This controls
+$W_i(T)$ and, by \eqref{eq:stocks},
+\[
+ S_{ij}(T)\le r^T S_{ij}(0)+\sum_{u<T}r^{T-u}W_j(u)
+          \le C e^{-3aT/4}.
+\]
+The required opening bound follows.
+\end{proof}
+
+A fixed graph eventually runs out of distinct upstream vertices.
+We can still determine whether it sustains production. With a labour
+cap the plan is bounded by a stable recursion with random inputs.
+Without the cap we will use the competition for supplies on a directed
+cycle to show return from large states.
+
+\begin{proposition}\label{prop:finite}
+Fix an admissible finite graph, $\sigma>0$, $0<L\le\infty$ and the
+reference policy. From every deterministic finite nonnegative initial
+state, for each $0<d<c$ we have
+\[
+ V(t)=O(e^{-at/4})\ \text{almost surely},\qquad
+ \E e^{\nu\per(\max(Y,C),1,d)}<\infty\quad\text{for some }\nu>0 .
+\]
+The point mass at the origin is the unique invariant probability
+for the state. The exponent $\nu$ can depend on the graph.
+For this assertion the equilibrium conditions \eqref{eq:opening}
+on $h$ and $zL$ are unnecessary.
+\end{proposition}
+\begin{proof}
+Each strongly connected component is isolated. Indeed a sink component
+has no incoming arcs either, by degree balance, and we can repeat
+after removing it. It suffices to prove the estimates on one component,
+since the maximum of finitely many passage times has a finite exponential
+moment at their smallest common exponent.
+
+Write $\|x\|$ for the sum of plans and stocks and $x_t$ for the
+state at $t$. We use $R(x)=1+\|x\|^p$ with
+\begin{equation}\label{eq:drift}
+ \E_x R(x_n)\le\theta R(x)+C
+\end{equation}
+for some $n\ge1$, $p>0$, $\theta<1$ and $C<\infty$. For $L<\infty$
+take $p=1$. The inequalities
+\[
+ U_i'\le qU_i+wL Z_i,\qquad G_i'\le r(G_i+U_i),\qquad
+ S_{ij}'\le r(S_{ij}+W_j)
+\]
+give \eqref{eq:drift} for large $n$ by iteration since the triangular
+coefficient matrix has spectral radius $\max(q,r)<1$. For $L=\infty$
+we prove \eqref{eq:drift} in \cref{lem:drift} of \cref{sec:return}.
+
+Outside a sufficiently large ball $B$ the right side of
+\eqref{eq:drift} is at most $\theta_1 R(x)$ with $\theta_1<1$.
+For the first entrance time $\zeta$ into $B$ observed at multiples
+of $n$, iteration before entrance gives, for some $\nu_0>0$,
+\[
+  \PP_x(\zeta>jn)\le\theta_1^j R(x),\qquad
+               \E_x e^{\nu_0\zeta}\le C R(x).
+\]
+At entrance start a trial, counting dates from zero. Require
+\eqref{eq:low} at every vertex for a fixed large number $T$ of
+updates. Then $H_i(T)\le C_0$ and the input convolution used in
+\cref{lem:future} gives $V(T)\le e^{-aT/2}$. Choose $T$ with
+$e^{-aT/4}<d$ and require the future mark bounds of that lemma
+from $T$ on. This succeeds with probability at least $p_0>0$
+uniformly from $B$ by independence and Gaussian tails.
+
+On failure, stop at $T$ if the initial test failed and otherwise
+immediately after the first future violation. Wait again for entrance
+into $B$ on the block clock from this stop. For the failed duration
+$D$ including the wait, we have
+\[
+           \sup_{x\in B}\E_x[e^{\nu_0 D}\ind_{\rm failure}]<\infty.
+\]
+Indeed a first violation at $s\ge T$ has probability at most
+$Ce^{-c_1s^2}$, and $\sup_{x\in B}\E_x R(x_{s+1})^2\le Ce^{Cs}$
+by \eqref{eq:moment}. The entrance estimate conditional at the stop
+and Cauchy--Schwarz give a summable bound, with a finite contribution
+from the initial test. At exponent zero the supremum is at most
+$1-p_0$. By convexity it is below one at some $\nu>0$.
+Conditioning at successive restarts and summing a geometric series
+now gives a finite exponential moment for the starting date of the
+first successful trial. Permanent passage occurs at most $T$ dates
+later since $\max(Y_i,C_i)\le W_i$. The decay follows from
+\eqref{eq:later} in the shifted clock. Integrating convergence from
+each starting state against any invariant law gives concentration
+at zero, which indeed repeats.
+\end{proof}
+
+Thus at positive noise the reverse iterated limit in \eqref{eq:b1}
+is one by \cref{prop:finite}. At zero noise and the reference opening
+both orders of limits give zero.
+
+\subsection{Building reserves at suppliers}
+
+The falling orders in \eqref{eq:product} explain the upper bound.
+An exceptionally large order has a different consequence. A buyer
+with low productivity asks each supplier for a very large quantity.
+A supplier with high productivity can raise its plan that day and
+produce to the new plan the next day. When the buyer no longer
+requests as much, the supplier holds the surplus as finished goods.
+Depreciation limits how long these reserves last.
+
+The next construction with a single level of suppliers gives continued
+service over a long interval. We also give the cost with two levels
+because it will decide whether rare production matters for the variance
+at the amplitude used in \cref{sec:evidence}. Put
+\begin{equation}\label{eq:reserve-rate}
+ \gamma=-\log r,\qquad I_2=(K+1/2)\frac{K}{K+1}\gamma^2.
+\end{equation}
+
+\begin{lemma}\label{lem:reserves}
+Fix $d_0<c$, $d_0>0$, and $0<\sigma\le\Sigma$. On a tree ball of
+radius $C\log(t+2)$ there is a mark event of probability at least
+$\exp(-C(t+1)^2/\sigma^2)$ ensuring
+$\min(Y_o(t),C_o(t))>d_0$ at its centre for every array
+\eqref{eq:choices}. For all sufficiently large $t$ it can ensure
+this throughout $[t_0,t]$ for a fixed $t_0$. For any $\varepsilon>0$
+and all large $t$, the one-date bound can be improved to
+$\exp(-(I_2+\varepsilon)t^2/\sigma^2)$, allowing the radius constant
+to depend on $\varepsilon$.
+\end{lemma}
+\begin{proof}
+Choose $0<\epsilon<1$ so small that
+\begin{equation}\label{eq:reserve-slack}
+ \Theta=\frac{r\lowk(1-\epsilon)}{(1+\epsilon)^2}>1,\qquad
+ \frac{1-\epsilon}{1+\epsilon}c>d_0 .
+\end{equation}
+We describe the one- and two-level constructions together.
+
+\smallskip\noindent\textbf{Step 1. Orders from the rest of the graph.}
+On the incoming tree of depth $J=1$ or $2$ at $o$, call distance
+from $o$ the level. Each external customer $v$ of these vertices
+will place orders $o(1)$ uniformly from date zero to $t$.
+To ensure this, for each customer $u$ of $v$ take a supplier of $u$
+other than $v$ and apply \cref{lem:path} along a path ending at $u$
+through that supplier. The tree ball and $K\ge2$ guarantee disjoint
+paths avoiding the vertices already specified, including the $v$'s.
+By \eqref{eq:path} and \eqref{eq:orders},
+$D_v(s)\le\exp(C\log^2(t+2))$ for $s\le t$. This also bounds $U_v$
+after increasing $C$, by \eqref{eq:plan}. Require $Z_v(s)\in[M,2M]$
+with $M=\exp(2C\log^2(t+2))$ on these dates. This gives the asserted
+order bound. The negative logarithm of the probability of all these
+requirements is $O(t\log^4(t+2))/\sigma^2$ by the normal density
+and \cref{lem:path}.
+
+\smallskip\noindent\textbf{Step 2. Dates of the large orders.}
+Put $n_0=t$, $n_J=1$ and, if $J=2$, $n_1=\lfloor t/(K+1)\rfloor$.
+Let $u_j=\lim_{t\to\infty}n_j/t$. Fix $x_j>\gamma(u_{j-1}-u_j)$
+for $1\le j\le J$. At levels $0,\ldots,J$, take $Z\in[t,(1+\epsilon)t]$
+on all dates through $t$ except for the following requirements, one
+pair of rows for each $j$.
+\[
+\begin{array}{lll}
+ \text{level }j-1 & n_j-1 & e^{-x_jt}\le Z\le 2e^{-x_jt},\\
+ \text{level }j & n_j-1,\ n_j & te^{x_jt}\le Z\le 2te^{x_jt}.
+\end{array}
+\]
+The root faces demand $c+o(1)$ throughout. Its plan is bounded.
+For $J=2$ each level-one firm therefore faces demand $c+o(1)$
+until its designated large order at $n_1-1$, and again at $n_1$.
+Its plan is bounded up to and including $n_1-1$.
+At the outermost level the large order comes at date zero.
+At date one its buyer has bounded plan since the buyer's own
+demand at zero is bounded. Subsequently the outermost firm faces
+$c+o(1)$ through $n_{J-1}-2$ (through $t$ for $J=1$).
+These assertions use $O_{ij}\le\highb U_i/Z_i$.
+In particular the buyer's input stocks are bounded just before
+each low mark by \eqref{eq:input}.
+
+\smallskip\noindent\textbf{Step 3. Production and release of the surplus.}
+Suppose that at $n_j-1$ a level-$j$ firm has least stock at least
+$c_1/t$ and its buyer has plan at least $c_1$, for some $c_1>0$
+independent of $t$. This holds for $j=J$ by \eqref{eq:initial}.
+The order is at least $c_2e^{x_jt}$, and capacity at least
+$c_3e^{x_jt}$. Finished goods and the current plan are bounded
+before the order, so the new plan is at least $c_4e^{x_jt}$.
+Consumption of any input at $n_j-1$ is only $O(e^{-x_jt}/t)$.
+Hence capacity at $n_j$ is still at least a fixed positive multiple
+of $e^{x_jt}$. Since demand has fallen back to $c+o(1)$,
+\[
+ G(n_j+1)\ge c_5 e^{x_jt}.
+\]
+The firm fills all orders at $n_j$ and through $n_{j-1}-2$, or
+through $t$ if $j=1$. Indeed $G'\ge r(G-D)$ and
+$r^{n_{j-1}-n_j}e^{x_jt}\to\infty$.
+
+\smallskip\noindent\textbf{Step 4. Recovery of the buyer.}
+At a firm with demand $c+o(1)$ and bounded initial plan and surplus,
+after a fixed transient $U\le(1+\epsilon)c$ and $G\le\epsilon c/2$,
+by $U'\le qU+wD$ and $G'\le r(G+\pos{U-c})$.
+On successive ordinary dates, if all preceding supplier fractions
+are at least $(1-\epsilon)/(1+\epsilon)$, then \eqref{eq:input} gives
+\[
+ F_i(s)\ge\min\{(1-\epsilon/2)c,\Theta U_i(s-1)\}.
+\]
+Indeed, for each input \eqref{eq:input} gives
+\[
+ Z_i(s)S_{ij}(s)\ge
+ r\lowk\,\alpha_j(s-1)\frac{Z_i(s)}{Z_i(s-1)}U_i(s-1)
+ \ge\Theta U_i(s-1).
+\]
+Also $tL$ eventually exceeds $c$, and $D_i-G_i\ge(1-\epsilon/2)c$.
+Choose
+$1<\Theta'<\min\{\Theta,(1-\epsilon/2)/(1-\epsilon)\}$.
+Given a positive lower bound $b_0\le(1-\epsilon)c$ on two consecutive
+plans, the next forecast is at least $\Theta' b_0$. Thus the next
+plan is at least $(q+w\Theta')b_0>b_0$. The same bound holds at
+the following update. We can therefore replace $b_0$ after every
+two updates by $\min\{(1-\epsilon)c,(q+w\Theta')b_0\}$.
+Thus after boundedly many dates the plan and production are at least
+$(1-\epsilon)c$, and the fraction filled at least
+$(1-\epsilon)/(1+\epsilon)$.
+
+Starting with the outermost surplus, apply this argument inward.
+The first bounded transient has a positive lower bound on plans by
+$U(s)\ge q^s\ystar$. For $J=1$ it gives the desired service from a
+fixed $t_0$ to $t$. For $J=2$ the level-one firms recover, then so
+does the root, well before $n_1-1$. At that opening, \eqref{eq:input}
+from the preceding ordinary date gives least stock at least $c_1/t$
+at level one, and the root has a plan bounded below. Step 3 now
+applies at $j=1$. Across the interruption the root retains a fixed
+positive fraction of its plan since $U'\ge qU$. It recovers again
+within a bounded number of dates. This proves both output and
+household service at $t$.
+
+\smallskip\noindent\textbf{Step 5. Probability.}
+The ordinary marks at the prescribed levels cost
+$O(t\log^2(t+2))/\sigma^2$ in negative log probability. For each
+exceptional mark of log size $\pm x_jt+O(\log t)$ integrate the
+normal density over the prescribed interval of fixed log width.
+The total negative log probability, multiplied by $\sigma^2/t^2$,
+is at most
+\[
+ \sum_{j=1}^J(K^j+K^{j-1}/2)x_j^2+o(1),
+\]
+uniformly for $0<\sigma\le\Sigma$. For $J=2$ decrease $x_1,x_2$
+towards $\gamma K/(K+1),\gamma/(K+1)$ to obtain \eqref{eq:reserve-rate}.
+
+For each of the finitely many small $t$, the following local
+construction suffices. At the root take $Z_o$ high enough at each
+date that $P_o\ge\max\{U_o,\ystar\}$. Before $t$ require one customer
+to have productivity so low that $D_o\ge U_o$ and $G_o$ stays zero.
+Then $U_o$ does not decrease. At $t$ take every customer productivity
+large enough that $D_o<U_o$ since $U_o\ge\ystar>c$. These choices
+can be made uniformly on bounded intervals of positive log width,
+date by date. Indeed \eqref{eq:growth} bounds the states of the
+specified firms from their own earlier marks, $U\ge q^t\ystar$,
+and the root's inputs retain positive lower bounds by choosing its
+consumption below half of each input at every date. This costs
+at most $C/\sigma^2$ and needs only the root and its customers.
+\end{proof}
+
+An immediate consequence is a lower bound on the number of firms
+still serving households. On graphs with at least $N/2$ tree centres
+of the required radius we can choose at least $N/(C(t+2)^C)$
+disjoint test balls by greedy deletion. For independent success
+indicators of sum $X$ and total mean at least $M$, the bound
+$\PP(X<M/2)\le e^{-M/8}$ follows by applying Markov's inequality
+to $2^{-X}$, since $\E 2^{-X}\le e^{-M/2}$. Thus,
+for $t=O(\sqrt{\log N})$, with failure probability at most $e^{-M_t/8}$
+conditional on such a graph,
+\begin{equation}\label{eq:many}
+ A_-(t,d_0)\ge M_t/2,\qquad
+ M_t=\frac{N}{C(t+2)^C}\exp\{-C(t+1)^2/\sigma^2\}.
+\end{equation}
+We increase $C$ to allow for the packing. By \cref{lem:balls}, the
+graph condition holds with high probability simultaneously throughout
+this range. When $t$ is large the same set of at least $M_t/2$ firms
+can serve from $t_0$ through $t$, by the one-level construction.

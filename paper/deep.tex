@@ -1,0 +1,130 @@
+\section{What follows a single date of very low sales or output}\label{sec:deep}
+
+The rolling lower bounds do not rule out a common interruption
+on a single date. For the small cutoff used in \cite[\S4]{M2},
+we show that such an interruption in a sufficiently large region
+entails depletion nearby. We use \eqref{eq:calibration} and
+the reference policy.
+
+\begin{lemma}\label{lem:lowregion}
+Fix a coordinate bound $B$ and $\epsilon>0$. There are integers
+$J\ge D\ge1$ with the following property at any vertex $v$ and
+date $t$. Suppose that throughout its radius-$J$ ball, at all
+nonnegative dates within $J$ of $t$, opening coordinates are
+bounded by $B$ and $|\log(Z/z)|\le1/J$. Then
+\begin{equation}\label{eq:lowregion}
+ \max_{\dist(i,v)\le J}\min\{Y_i(t),C_i(t)\}\le10^{-10}
+ \quad\Longrightarrow\quad Q_v(t+D)\le\epsilon.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first prove uniform contraction for bounded nonnegative
+trajectories on all integer dates at $Z_i=z$. The graph may be
+finite or infinite. An upper bound on the plan matters here because
+a large plan could quickly restore the buyer's share of a delivery.
+
+\smallskip\noindent\textbf{Step 1. Plans at constant productivity.}
+From $r=q$ and \eqref{eq:input},
+$\pos{zS_{ki}'-bU_k'}\le r\pos{zS_{ki}-bU_k}$ with $b=3.6$.
+Iteration from the past gives $zS_{ki}\le bU_k$. Consequently
+\begin{equation}\label{eq:oldorders}
+ zO_{ki}=bU_k-zS_{ki},\qquad
+ zO_{ki}'=wbF_k+rY_k+r(1-\alpha_i)zO_{ki}.
+\end{equation}
+Suppose $M=\sup_{i,t}U_i(t)\ge15$. At any firm, divide
+$U,Y,F,D,D-c$ by $M$ and denote the results by $u,y,f,d,x$.
+Thus $f\le d\le0.4+x$, $x\le1.2$ and $u,y\le1$. Put
+$A_*=\sup_{i,t}(x_i+5u_i)$. Since
+$u'\le0.4u+0.1(A_*+0.4)$ and $\sup u'=1$, we have $A_*\ge5.6$.
+
+By \eqref{eq:oldorders}, $x_i'=A_i+0.9(1-\alpha_i)x_i$, with
+\[
+ A_i=\frac1{18}\sum_{k\in\cust(i)}(0.36 f_k+0.9y_k)
+           \le\min\{0.5,0.732-0.36x_i\}.
+\]
+Indeed $f_k\le1.6$ and $f_k\le zS_{ki}/M\le3.6-zO_{ki}/M$.
+At full delivery $x'+5u'\le5.5$. Otherwise $y\le d$ and
+\begin{equation}\label{eq:combined}
+ x'+5u'\le A+0.9(x+5u)+0.5 f-0.9xy/d .
+\end{equation}
+If $x\le0.5$ and $y=u$, use $f\le d$ and maximize in $u\le d$
+to obtain $0.5+5d\le5$. If $x\le0.5$ and $y<u$, then $f\le y$
+and the bound is at most $5+\max\{0.9x,0.5d\}\le5.45$.
+
+For $x\ge0.5$ we have $0.9x/d\ge0.5$. When $y<u$,
+\eqref{eq:combined} gives at most $0.5+0.9A_*$. When $y=u$,
+replace $f$ by $d$ and use $u\le(A_*-x)/5$ in the resulting
+increasing affine function of $u$. It follows that
+\[
+ x'+5u'-A_*\le 0.732-0.36x-0.56+\frac{0.4+x}{2}
+                    -\frac{0.18x(5.6-x)}{0.4+x}.
+\]
+This convex function takes values $-0.068,-0.054$ at the endpoints
+$0.5,1.2$. All upper bounds for $x'+5u'$ are uniformly below $A_*$,
+a contradiction. Hence $M<15$, $D_i\le24$ and
+$G_i\le81$ by iterating $G_i'\le0.9\pos{G_i+15-6}$ from the past.
+
+\smallskip\noindent\textbf{Step 2. Production before plans fall.}
+Suppose $\min\{Y_i(0),C_i(0)\}\le10^{-10}$ everywhere.
+If $C_i\le10^{-10}$ then $Y_i\le D_i C_i/c\le4\cdot10^{-10}$.
+Now use $u,y$ for the suprema of the unscaled plans and outputs
+at a given date. As long as $y<0.06$, we claim
+\begin{equation}\label{eq:recoverybounds}
+ u'\le0.9u+0.36y,\qquad
+ y'\le y\max\left\{1.26,\frac{3.24u}{6+0.2u}\right\}.
+\end{equation}
+Indeed $P_i\le bU_i$ and $F_i\le b Y_i$. If $Y_i=U_i$ this gives
+$Y_i'\le1.26Y_i$. Otherwise $Y_i=zm_i<U_i$ since $zL\ge18$.
+For a minimizing input $j$ the preceding delivery was incomplete.
+To see this, use a subscript $-$ for the preceding date. Then
+\[
+ U_i\le U_{i,-}+w(P_{i,-}-Y_{i,-})\le U_{i,-}+wzm_i/r .
+\]
+The second inequality uses the remaining stock of input $j$.
+Full delivery would imply $zm_i\ge r\kappa_0 U_{i,-}$ by
+\eqref{eq:input}, contradicting $U_i>zm_i$ since
+$(1/\kappa_0+w)/r<1$. Thus $G_j=0$. The customer exhausts this
+input, so
+\[
+ Y_i'\le rz X_{ij}\le rz y\,\frac{O_{ij}}{6+O_{ij}}
+              \le y\,\frac{3.24u}{6+0.2u}.
+\]
+
+Here are reproducible upper bounds from \eqref{eq:recoverybounds}.
+Start at $(15,4\cdot10^{-10})$, replace both inequalities by
+equalities and round each new coordinate up to a multiple of
+$10^{-15}$. Both functions are nondecreasing in both coordinates.
+\[
+\begin{array}{c|rrrr}
+ \text{Date}&6&12&18&22\\ \hline
+ u\ \text{at most}&7.972&4.237&2.267&1.529\\
+ y\ \text{at most}&0.0000033&0.00138&0.022&0.056
+\end{array}
+\]
+The output bound is nondecreasing and stays below $0.06$.
+The recursion $G'\le0.9\pos{G+0.06-6}$ gives $G=0$ by date 22.
+
+\smallskip\noindent\textbf{Step 3. Uniform contraction.}
+At date 22, $v_*=\sup_i zm_i\le3.6y$ and $u,v_*\le1.6$.
+While these bounds by $1.6$ hold, $G$ stays zero and
+$u'\le0.9u+0.1v_*$. For a minimizing supplier $j$ of $i$,
+\[
+ z X_{ij}\le3.6 U_iY_j/6\le0.96\min\{U_i,v_*\}.
+\]
+As $Y_i=\min\{U_i,zm_i\}$, the next least stock satisfies
+$zm_i'\le0.9(zm_i-Y_i+0.96\min\{U_i,v_*\})\le0.9v_*$.
+Thus $u,v_*$ tend uniformly to zero, and $zS_{ij}\le bU_i$.
+Choose $D$ so that $Q_i(D)\le\epsilon/2$ for every such trajectory.
+
+\smallskip\noindent\textbf{Step 4. A finite region.}
+If no $J$ works for this $D$, take counterexamples with $J\to\infty$.
+Bounded $t$ is impossible by continuity from \eqref{eq:initial}.
+For $t\to\infty$, move date $t$ to zero. Each fixed rooted ball
+has finitely many types and the coordinates on fixed time windows
+are bounded. A diagonal subsequence, identifying nested balls by
+rooted isomorphisms, yields a bounded trajectory on all integer
+dates with $Z_i=z$, by continuity of the updates. Everywhere at
+date zero the smaller flow is at most $10^{-10}$, yet at the centre
+$Q_v(D)\ge\epsilon$. This contradicts Step 3.
+\end{proof}

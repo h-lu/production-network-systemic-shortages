@@ -1,0 +1,7 @@
+table 1 values matched 24
+trigger counts and medians matched
+all 250 interval signs matched
+12 quoted percentage changes and 9 outward intervals matched
+paired subgroups and five material-account entries matched
+equilibrium scales and dispersion matched
+verified

@@ -1,0 +1,5 @@
+integer products checked 526
+independent rounding to denominator 1000000000000 per date
+absolute allowance per paired unit 0.00000005
+all outward sides checked against the reported power of two
+no distributional or dynamical approximation tested by this calculation

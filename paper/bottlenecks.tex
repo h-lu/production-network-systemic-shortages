@@ -1,0 +1,323 @@
+\section{Repeated exhaustion and moments of the two flows}\label{sec:moments}
+
+The product estimate for a shipment used only one limiting input
+at each date. To understand the fluctuations in \cref{prop:relative}
+we need to know which supplier provides this input. We show that
+its identity eventually stops changing. We then estimate how much
+the rare paths with much higher production can contribute to
+moments. Throughout this appendix we start from \eqref{eq:initial}
+and use the reference policy with $b=1+\kappa_0$ and fixed $\sigma>0$.
+
+\subsection{The supplier of the exhausted input}
+
+Write $\ell_i(u)=\log Z_i(u)$ and let $j_i(u)$ attain the least
+opening stock at $i$, using any fixed ordering for ties. Use
+$\mathcal F_u$ for the information strictly before the marks at $u$,
+including the graph. Once an input is exhausted, equal use of
+the other inputs leaves their stock differences unaffected by
+current consumption. We bound the chance that deliveries nearly
+cancel such a difference.
+
+\begin{lemma}\label{lem:lock}
+On $\Tree$, except with probability $C e^{-c_1s^2}$, the minima
+at $i$ at dates $s$ and $s+1$ are unique, $j_i(s)=j_i(s+1)=j$,
+and
+\begin{align}
+ Y_i(s)&=Z_i(s)m_i(s),\qquad m_i(s)\le e^{-\lambda s^2/3},
+                   \qquad C_i(s)/Y_i(s)=1+O(e^{-c_2s}),\notag\\
+ \log U_i(s+1)&=\log(qU_i(s))+O(e^{-c_2s}),\notag\\
+ \log Y_i(s+1)&=\log Y_j(s)+\log(rbU_i(s)/c)
+              +\ell_i(s+1)-\ell_i(s)+O(e^{-c_2s}).
+ \label{eq:repeated}
+\end{align}
+On a fixed finite graph these conclusions hold eventually almost surely.
+\end{lemma}
+
+\begin{proof}
+Call a large date $u$ regular when throughout the radius-two ball at
+$i$, for a fixed small $a_0>0$,
+\begin{equation}\label{eq:regular}
+ G=0,\quad U\le e^{-a_0u},\quad |\ell|\le a_0u/4,\quad
+ e^{-2\lambda u^2}\le Y=P=Zm\le e^{-\lambda u^2/2}.
+\end{equation}
+By the proof of \cref{th:log}, failure on $\Tree$ has probability
+at most $Ce^{-c_3u^2}$, and regularity is eventual almost surely on
+each finite graph.
+
+\smallskip\noindent\textbf{Step 1. Near cancellation.}
+For two distinct suppliers $j,k$ of $i$, write
+$\Delta=S_{ij}-S_{ik}$, $X_j=X_{ij}$, $X_k=X_{ik}$ and
+$H=\max\{|\Delta|,X_j,X_k\}$ at $u$. For $0<\eta<1/16$,
+\begin{equation}\label{eq:separation}
+ \PP\{u\text{ regular},\ H>0,\ |\Delta+X_j-X_k|\le\eta H
+                                \mid\mathcal F_u\}\le C\eta .
+\end{equation}
+Indeed on this event with $X_j\ge X_k$ we have $H\le2X_j$.
+Fix all fresh marks except $x=\ell_j(u)$. On the regular event
+both suppliers ration, so we can use the expressions
+$O_{iv}Z_vm_v/D_v$ for $X_v$, $v=j,k$. Extend these expressions
+over $|x|\le a_0u/4$ without imposing regularity elsewhere.
+Then $X_j=A e^x$ with $A>0$ since there are no loops.
+The expression for $X_k$ either vanishes identically or has log
+derivative in $[0,bU_j e^{-x}/c]\subset[0,1/2]$ almost everywhere,
+allowing for an order by $j$ at $k$.
+
+Thus $X_j\ge X_k$ on an interval, and there
+$(X_j-X_k)'\ge X_j/2$ almost everywhere in $x$.
+For any two admissible $x<y$, integration and the tolerance at
+both endpoints give
+\[
+                   (e^y-e^x)/2\le2\eta(e^y+e^x).
+\]
+The admissible set has diameter at most $C\eta$, and the conditional
+density of $x$ is bounded. Exchanging $j,k$ gives \eqref{eq:separation}.
+
+\smallskip\noindent\textbf{Step 2. Separation over many dates.}
+At regular dates with $H>0$ let
+$B_u=\pos{\log(H/|\Delta+X_j-X_k|)}$, using $+\infty$ for zero
+denominator. Put $B_u=0$ otherwise. Then
+$\E[e^{B_u/2}\mid\mathcal F_u]\le C$ by \eqref{eq:separation}.
+With $n=\lfloor\rho s\rfloor$ for small fixed $\rho>0$,
+iterated conditioning and Markov's inequality give
+\[
+          \sum_{u=n}^{s-1} B_u\le\lambda s^2/16
+\]
+except with probability $Ce^{-c_4s^2}$. Require this for every
+pair and require regularity from $n$ to $s+1$. These requirements
+hold eventually almost surely also on a fixed graph.
+
+If one of a pair of stocks at $n$ is at least $e^{-C_0 n}$ for a
+large fixed $C_0$, it is at least $r^{s-n}e^{-C_0 n}/2$ at $s$.
+Indeed input use discounted back to $n$ is at most
+$\sum_{u\ge n}r^{n-u}e^{-\lambda u^2/3}$ through date $s$.
+Otherwise both orders at $n$ are at least $e^{-C_0n}$ for $C_0$
+large by $U_i(n)\ge q^n\ystar$. Then $H(n)\ge e^{-C_5n^2}$
+by \eqref{eq:regular} and $D_j\le2c$. Since
+$\Delta'=r(\Delta+X_j-X_k)$, iteration gives
+\[
+ |\Delta(s)|\ge r^{s-n}e^{-C_5n^2-\lambda s^2/16}
+                                    \ge e^{-\lambda s^2/8}
+\]
+for small $\rho$ and large $s$. Thus in each pair at least one
+stock is at least $e^{-\lambda s^2/8}$. The minimum is at most
+$e^{-\lambda s^2/3}$, and every other input retains at least
+$r e^{-\lambda s^2/8}/2$ at the next opening. Regularity at
+$s+1$ now gives the same unique minimizing input.
+
+For this supplier $Y_i(s+1)=r Z_i(s+1)X_{ij}(s)$.
+Here $O_{ij}=bU_i/Z_i-m_i$, $D_j=c+O(e^{-a_0s/2})$ and $G_j=0$,
+giving the last line of \eqref{eq:repeated}. The other claims use
+$D_i=c+O(e^{-a_0s/2})$, $G_i=0$, $F_i\le P_i$ and
+$U_i\ge q^s\ystar$.
+\end{proof}
+
+On a fixed finite graph, iterating the eventual supplier map from $i$
+leads to a cycle $\mathcal D_i$. In particular the linear correction
+to the quadratic decay in \cref{th:log} is common to all firms
+leading to that cycle. For $X=Y,C$ we have almost surely
+\begin{equation}\label{eq:cycle}
+ \lim_{t\to\infty}\frac{\log X_i(t)+\lambda t(t-1)}t
+       =\frac1{|\mathcal D_i|}\sum_{j\in\mathcal D_i}\log(rb A_j/c),
+\end{equation}
+where $A_j=\lim_t U_j(t)/q^t$. Indeed sum \eqref{eq:repeated}
+back to a common date after stabilization, using
+$\log U_j(s)=s\log q+\log A_j+O(e^{-c_2s})$ by the summable errors.
+For each fixed supplier map the log productivity differences use
+distinct marks. Even at repeated visits, consecutive vertices differ.
+Gaussian tails and summability give a sum $o(t)$ simultaneously for
+the finitely many maps and countably many starting dates. The
+remaining average converges to the cycle average.
+
+The tree has no such cycle. We can nevertheless determine the
+relevant path before revealing the marks used in its fluctuations.
+
+\begin{lemma}\label{lem:mix}
+On $\Tree$ for every $D>0$, take $n=\lceil C_D\sqrt t\rceil$ with
+$C_D$ sufficiently large. For large $t$ there are an
+$\mathcal F_n$-measurable $H_t$ and a variable $\mathcal Z_t$ with conditional
+law $\mathcal N(0,\sigma^2(2(t-n)+1))$ given $\mathcal F_n$ such that
+for both flows
+\[
+                  \log X_o(t)=H_t+\mathcal Z_t+O(t e^{-c_1 n})
+\]
+except on an event of probability at most $e^{-Dt}$. The success
+event can be taken inside $\mathcal E_o$ in \eqref{eq:project}.
+\end{lemma}
+\begin{proof}
+Follow the supplier map at opening $n$ from the root for $t-n$
+steps. Require the tests of \cref{lem:lock}, including regularity,
+within radius $t$ on all dates $n$ to $t$. A union bound suffices
+since $C(t+1)\mathcal B(t)e^{-c_2 n^2}\le e^{-Dt}$.
+Iterate \eqref{eq:repeated} back along the path. Replacing
+$\log U_i(s)$ by $\log U_i(n)+(s-n)\log q$ costs $O(e^{-c_1 n})$
+per step. At the last vertex $v$ use
+$\log Y_v(n)=\log m_v(n)+\ell_v(n)$. Put the centred fresh log marks
+in $\mathcal Z_t$ and everything else apart from the errors in $H_t$.
+The same prescription defines both variables even on failure.
+There are two distinct marks per step and one terminal mark.
+Since the path is fixed by $\mathcal F_n$, the conditional normal
+law holds without conditioning on success.
+\end{proof}
+
+\subsection{Tracing a delivery back to an exceptional producer}
+
+The normal component in \cref{lem:mix} gives a lower bound on
+relative fluctuations. Very rare outcomes can still change a
+moment at the larger quadratic scale. We estimate those contributions
+by following exhausted inputs only as long as production and the
+productivities obey suitable bounds.
+
+\begin{lemma}\label{lem:moments}
+For every $p>0$ and $X=Y,C$, on $\Tree$,
+\begin{align}
+ \limsup_{t\to\infty}\frac{\sigma^2}{t^2}\log\E X_o(t)^p
+        &=-\min\{p\lambda\sigma^2,I_X\},\label{eq:momentcost}\\
+ \log\E X_o(t)^p&\ge -p\lambda t(t-1)-Ct .
+ \label{eq:momentlower}
+\end{align}
+The second bound holds for large $t$, with an upper bound
+$-p\lambda t(t-1)+Ct$ when $p\lambda\sigma^2<I_X$.
+The costs in \eqref{eq:costflow} are independent of $M$ in the stated
+range. For every fixed $\Sigma$ there is a $c_1>0$ such that
+$c_1\le I_C\le I_Y\le I_2$ for $0<\sigma\le\Sigma$.
+\end{lemma}
+
+\begin{proof}
+We bound products of plans, estimate the moments stopped at
+exceptional output, and finally compare production with service.
+
+\smallskip\noindent\textbf{Step 1. Plans along an incoming path.}
+Fix a deterministic path $v_0=o,\ldots,v_l$, with
+$v_{i+1}\to v_i$. At $v_i$ take its marks and all incoming branches
+other than the one starting at $v_{i+1}$. At $v_l$ take all incoming
+branches. These $l+1$ collections are independent and each contains
+a complete incoming branch since $K\ge2$.
+
+In collection $i$, there is an integer $n_i\ge1$ with
+$\PP(n_i>x)\le Ce^{-c_2 x^2}$ such that at every date $s$ and
+for each included direct supplier $j$,
+\[
+ |\ell_{v_i}(s)|\le (a/64)\max\{s,n_i\},\qquad
+                        H_j(s)\le e^{a\max\{s,n_i\}/4}.
+\]
+Indeed use the first sufficiently large $n_i$ for which the Gaussian
+bounds hold and all the incoming tests of \cref{lem:tree} at $j$
+succeed from $n_i$ onwards. The test at $n_i$ bounds earlier
+$H_j$. The tail follows by summing the failure bounds, including
+the Gaussian bounds before $n_i$. This construction uses only the
+chosen collection of marks, even though the actual $H_j$ can depend
+on orders from outside it.
+
+By \eqref{eq:filter} for an included supplier,
+\[
+ S_{v_i j}(s)+W_{v_i}(s)\le C e^{a n_i/3-2as/3}.
+\]
+Set $n_{l+1}=0$. At $s\ge T_i=C_3(n_i+n_{i+1})$ for large $C_3$,
+$W_{v_i}$, its least stock and $W$ at all its suppliers are below
+$e^{-as/2}$. Here the next collection supplies the bound at the
+excluded neighbour. As in Step 2 of the proof of \cref{th:log},
+capacity must bind by $C_4 T_i$. Indeed $m/U\le e^{CT_i}$ at
+$T_i$, and while $P>U$ the next ratio is at most
+$r m/U+C e^{-as/3}$ by \eqref{eq:product}. This would decrease
+below $e^{-as/64}$ by $C_4 T_i$, in contradiction with $P>U$.
+After exhaustion \eqref{eq:binding} applies with summable errors
+using $|\ell_{v_i}(s)|\le as/64$. Hence
+$A_{v_i}=\sup_s q^{-s}U_{v_i}(s)\le e^{C T_i}$, also using the
+bound on earlier $W_{v_i}$. Independence and the tails of $n_i$
+give for $d>0$
+\begin{equation}\label{eq:prodplans}
+             \E\prod_{i=0}^l A_{v_i}^{d}
+                    \le e^{C(1+d^2)(l+1)} .
+\end{equation}
+
+\smallskip\noindent\textbf{Step 2. A stopped product.}
+First, $I_Y\le I_2$ by \cref{lem:reserves}. Both costs in
+\eqref{eq:costflow} are bounded below uniformly for $0<\sigma\le\Sigma$.
+Indeed in the local argument of \cref{th:log} with
+$\delta=\lambda/2$ we may retain the factor $1/\sigma^2$ in the
+exponent. At $t\ge A(1+\sigma^{-2})$ its union bound is
+$C(t+1)\mathcal B(t+2)e^{-c_3t^2/\sigma^2}$ by \cref{lem:tree}
+and the Gaussian tails. For large $t$ both exceptional events
+in \eqref{eq:costflow} require a failure.
+
+Choose $\sqrt{2I_2}<u<(M+\log q)/2$. At a vertex $v$ stop the
+backward calculation at $s$ if $s$ is below a fixed large constant,
+or if
+\[
+ Y_v(s)\ge e^{-Ms}\qquad\text{or}\qquad
+           \max\{|\ell_v(s)|,|\ell_v(s-1)|\}>us .
+\]
+Write $\pi_s$ for the probability of this test at a fixed vertex.
+Then $\liminf_s -\sigma^2 s^{-2}\log\pi_s=I_Y$, since the
+productivity exceptions have cost $u^2/2>I_2$.
+
+On continuation $Y_v(s)<\min\{U_v(s),LZ_v(s)\}$, so the least
+input is exhausted. For a minimizing supplier $j$, $G_j(s)=0$.
+Otherwise full delivery at $s-1$ and \eqref{eq:input} would give
+$Y_v(s)\ge r\kappa_0\ystar q^{s-1}e^{-2us}>e^{-Ms}$.
+Consequently
+\[
+ Y_v(s+1)\le (rb/c)q^s A_v\,
+                  \frac{Z_v(s+1)}{Z_v(s)}Y_j(s).
+\]
+Start at $v=o,s=t-1$ and on continuation replace $(v,s)$ by
+$(j,s-1)$. On stopping bound $Y_v(s+1)\le A_v$.
+The extracted power of $q$ is $q^{\sum_{k=s+1}^{t-1}k}$.
+For each deterministic path to a stopping vertex, ignore the tests
+at all other vertices in bounding its contribution. Apply H\"older's
+inequality with exponents $1/\eta,1/(1-\eta)$ to the product and
+the stopping indicator, $0<\eta<1$. The first factor uses
+\eqref{eq:prodplans} and the independent lognormal ratios by
+Cauchy--Schwarz. Summing over at most $K^t$ paths per date gives
+\begin{equation}\label{eq:stopped}
+ \E Y_o(t)^p\le
+  e^{-p\lambda t(t-1)+C_p(t+1)/\eta}
+              \sum_{s<t}e^{p\lambda s(s+1)}\pi_s^{1-\eta}.
+\end{equation}
+If $p\lambda\sigma^2<I_Y$ the sum is bounded for fixed small $\eta$.
+In general use $\pi_s\le C_\rho e^{-(I_Y-\rho)s^2/\sigma^2}$,
+bound the sum by $t$ times the largest term and then let
+$\eta,\rho\downarrow0$. This gives the upper rates for output.
+
+\smallskip\noindent\textbf{Step 3. Typical and exceptional production.}
+For $n=\lceil C_5\sqrt t\rceil$ with $C_5$ sufficiently large,
+with probability tending to one all vertices within distance $t+1$
+have $\log Y_v(n)\ge-Cn^2$ and $D_v(s)\le2c$ from $n$ to $t$.
+This follows by summing the bounds in \cref{th:log,lem:tree} and
+the Gaussian tails for the customers' marks. For
+$y_v=\min\{1,Y_v\}$, \eqref{eq:input} gives
+\[
+ y_v(s+1)\ge c_4 q^s e^{-|\ell_v(s)|-|\ell_v(s+1)|}
+                                 \min_{j\in\sups(v)}y_j(s).
+\]
+The sum of absolute log marks along every candidate path back to
+$n$ is at most $C_6t$ with high probability by an exponential moment
+and a union bound over $K^t$ paths. Thus
+$\log Y_o(t)\ge-\lambda t(t-1)-Ct$ with high probability,
+and the same bound holds for $C_o(t)$ since $D_o(t)\le2c$ there.
+This proves \eqref{eq:momentlower}.
+
+On the event defining $I_Y$ the contribution to the $p$th moment
+is at least $e^{-pMt}$ times its probability. Together with
+\eqref{eq:stopped} this gives \eqref{eq:momentcost} for $Y$.
+Taking $p$ so large that $p\lambda\sigma^2>I_2$ proves independence
+of $I_Y$, hence also of $I_C$, from $M$.
+
+\smallskip\noindent\textbf{Step 4. Household deliveries.}
+For the upper bounds use
+\[
+ \E C_o(t)^p\le\E Y_o(t)^p+c^p\PP\{C_o(t-1)=c\}
+\]
+since $G_o(t)>0$ requires full service at $t-1$. This gives both
+upper bounds with $I_C$ by \eqref{eq:costflow}. Conversely the
+event $C_o(t)=c$ contributes its own rate to the lower bound.
+To retain the contribution from $Y_o(t)\ge e^{-Mt}$, we may discard
+$D_o(t)>e^{Dt}$ at a cost in probability at most
+$C e^{-(I_2+1)t^2/\sigma^2}$ for a sufficiently large $D$.
+Indeed $U_k(t)\le A_k q^t$ for each customer, and $\log A_k$
+has a Gaussian upper tail by Step 1 with $l=0$. Use a union bound
+over the $K$ plans and current log productivities in \eqref{eq:orders}.
+On the remaining event $C_o(t)\ge c e^{-(M+D)t}$.
+Taking a subsequence realizing the lower cost $I_Y$ gives the
+required lower bound for \eqref{eq:momentcost}.
+\end{proof}

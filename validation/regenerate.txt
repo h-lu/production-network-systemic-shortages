@@ -1,0 +1,9 @@
+regenerated 8192 binary64 draws
+daily maximum absolute discrepancy 0.0
+policy maximum absolute discrepancy 0.0
+other maximum absolute discrepancy 0.0
+passage maximum absolute discrepancy 0.0
+trigger maximum absolute discrepancy 0.0
+amounts maximum absolute discrepancy 0.0
+Byte-identical compressed output
+b616a1369b6115d202c26141ba639ff190e61350ebc6e42f4a2336f8e672a3fb  data/panel.npz

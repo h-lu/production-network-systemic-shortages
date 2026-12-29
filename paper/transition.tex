@@ -1,0 +1,349 @@
+\section{How the transition depends on the observation horizon}\label{sec:transition}
+
+A finite-sample crossing need not converge to a positive critical
+amplitude. The relevant comparison is between the time needed to
+start a widespread shortage and the time for the remaining producers
+to fall below the cutoff. These two times can move in opposite
+directions as volatility increases.
+
+In this section we use the numerical parameters in
+\cite[Fig.~B1]{M2}, allowing other fixed finite labour bounds above
+one as well.
+\begin{equation}\label{eq:calibration}
+ K=6,\quad z=18,\quad c=6,\quad r=q=0.9,\quad
+ \kappa_0=2.6,\quad 1\le L<\infty .
+\end{equation}
+Thus $\ystar=300/29$ and each initial input is $39/29$.
+We use the reference policy. The fixed $L$ condition will be
+important for the bounds on very large shocks.
+
+\subsection{Passage at a changing amplitude}
+
+For the count test let $d\in(0,c)$ be fixed, $m=m_N=o(N)$,
+$m\ge1$, and $l=\log(N/m)$. Define
+\[
+ b_N(\sigma)=\sigma^{-2}+\sigma\sqrt l .
+\]
+
+\begin{theorem}\label{th:scale}
+There are positive constants $c_0,c_1,c_2,D$ such that for
+$0<\sigma=\sigma_N\le c_0\sqrt l$ the lower bound in
+\begin{equation}\label{eq:scale}
+ c_1 b_N(\sigma)\le\hit(B,m,d)
+       \le\per(B,m,d)\le c_2 b_N(\sigma)
+\end{equation}
+holds with high probability. The upper bound holds with high
+probability if also $\sigma^2\log N\ge D$. Both apply simultaneously
+to all four choices in \cref{def:rank}. For $\sigma\ge C\sqrt l$
+with $C$ large, all four permanent times are zero with high
+probability.
+\end{theorem}
+
+Minimizing $b_N$ over positive amplitudes gives order $l^{1/3}$
+at $\sigma\asymp l^{-1/6}$. In particular this is the shortest
+order among bounded positive amplitudes. The next result describes
+what happens to an amplitude at which passage by a given date has
+probability one half. Following \cite[(B2)]{M2}, call any such
+amplitude a midpoint, for the specified test and passage convention.
+
+\begin{theorem}\label{th:midpoints}
+Let $T=T_N\to\infty$, with $T\le N^p$ for some fixed $p>0$, and set
+\[
+ a_N=(\min\{T,\log N\})^{-1/2}.
+\]
+For a rolling test of either average in \cref{th:average}, with
+fixed $H$ and fixed level in $(0,1)$, midpoints exist and every
+midpoint has order $a_N$. This holds for both first and permanent
+passage.
+
+For any count test in \cref{th:scale} and either passage convention,
+if $T\gg l^{1/3}$, midpoints exist and the smallest has order $a_N$.
+If also $T\ll l$, there are constants $0<b<B<\infty$ such that
+for all large $N$ the set of midpoints lies in the union of the
+three disjoint intervals
+\begin{equation}\label{eq:three}
+ [b a_N,B a_N],\qquad
+ [b T/\sqrt l,B T/\sqrt l],\qquad
+ [b\sqrt l,B\sqrt l]
+\end{equation}
+and meets each interval. If $T\gg l$, every
+midpoint has order $a_N$.
+\end{theorem}
+
+For example, with $m=1$ and $T=\lfloor N^{3/2}\rfloor$, all
+midpoints shrink on the scale $1/\sqrt{\log N}$. With
+$T=\lfloor(\log N)^{1/2}\rfloor$ there is a count midpoint of order
+one as well as a vanishing and a diverging one. The last of these
+involves a very dispersed lognormal law at fixed mean. Its economic
+interpretation differs from that of a small perturbation.
+The bounds in \cref{th:scale,th:midpoints} give orders of magnitude
+as $N$ grows. They specify neither numerical multipliers nor how
+large a network must be for the bounds to be accurate.
+
+\subsection{Small perturbations and the local cost of staying active}
+
+We first give the inputs to \cref{th:scale} at bounded noise. A
+stability estimate is needed because different firms can face
+rationing on different dates. We give the calculation in
+Appendix~\ref{sec:invariant}.
+
+\begin{lemma}\label{lem:stable}
+Under \eqref{eq:calibration} for each $0<\epsilon<1$ there exists
+$\delta>0$, independent of the graph and horizon, such that if
+$|z/Z_i(s)-1|\le\delta$ for all firms through $t$, then
+\[
+ |Y_i(s)/\ystar-1|+|1-\alpha_i(s)|\le\epsilon
+ \qquad(0\le s\le t).
+\]
+The same conclusion holds at the centre if the hypothesis holds
+on its ball of radius $2t+1$.
+\end{lemma}
+
+For $\sigma\downarrow0$ the probability of a violation at a single
+mark is at most $Ce^{-c_3/\sigma^2}$. Thus through $t\le b/\sigma^2$
+at any one centre the error probability is at most
+\begin{equation}\label{eq:quiet}
+ C(t+1)\mathcal B(2t+1)e^{-c_3/\sigma^2}\le C e^{-c_4/\sigma^2}
+\end{equation}
+for sufficiently small $b>0$. By Markov's inequality a fraction
+$1-o_{\PP}(1)$ of firms satisfies the conclusion throughout this
+interval. At bounded $\sigma$, the other contribution to the lower
+bound in \eqref{eq:scale} follows from \eqref{eq:many}. In fact, if
+$\sigma\sqrt l\ge\sigma^{-2}$, then $\sigma\sqrt l\to\infty$ and
+for $t\le b\sigma\sqrt l$, with $b$ small, $M_t\ge m e^{l/2}$ for
+large $N$. Summing the errors in \eqref{eq:many} is harmless since
+the number of dates is $O(\sqrt l)$ and $m e^{l/2}\ge\sqrt N$.
+When $\sigma^{-2}>\sigma\sqrt l$ we have $\sigma\to0$ and
+\eqref{eq:quiet} applies with $(1-\epsilon)c>d$.
+
+For the upper bound at $0<\sigma\le\Sigma$ and $\sigma^2\log N\ge D$
+use \cref{lem:future}. For every $t$ from $\lceil A_1 b_N(\sigma)\rceil$
+up to the date \eqref{eq:global}, if this range is nonempty, all
+vertices meet the tree requirement on the graph event of
+\cref{lem:balls} once $D$ is large. Since both flows are bounded by
+$W_i$, the probability of $A_+(t,d)\ge m$ summed over these dates is
+at most
+\begin{equation}\label{eq:counttail}
+ \frac{N}{m}\sum_{t\ge A_1 b_N(\sigma)}C e^{-c_5 t^2/\sigma^2}=o(1)
+\end{equation}
+by \cref{lem:tree} and Markov's inequality, taking $A_1$ large.
+All later dates are covered by \eqref{eq:later}.
+
+\subsection{Large dispersion at fixed mean}
+
+To treat amplitudes without a fixed upper bound, it is useful to
+track a single unit of material. The finished good held at $j$ and
+the same good held by one buyer cannot jointly increase by more
+than production at $j$ before ageing.
+\begin{equation}\label{eq:onedelivery}
+ S_{ij}'+G_j'\le r(S_{ij}+G_j+Y_j).
+\end{equation}
+We will also need a lower bound with a bounded number of prescribed
+extreme shocks, since even keeping a single productivity near its
+mean for many dates can be prohibitively unlikely at large $\sigma$.
+
+\begin{lemma}\label{lem:large}
+For a sufficiently large fixed $\Sigma$ and every $\sigma\ge\Sigma$,
+the following estimates hold with constants independent of $\sigma$.
+On any graph,
+\begin{equation}\label{eq:rootmoment}
+ \E\sqrt{Y_i(t)}+\E\sqrt{C_i(t)}
+       \le C e^{-\sigma^2/8-c_1 t}.
+\end{equation}
+For $t\ge A\sigma^2$ the conclusion of \cref{lem:tree} holds
+when the supplier tree has depth
+$t+\lceil\log_K((t/\sigma)^2)\rceil$.
+On a tree ball of a fixed radius, for each $t\ge0$ there is a
+local event ensuring $\min(Y_i(t),C_i(t))>d$ with probability at least
+\begin{equation}\label{eq:highprob}
+ \exp\{-C(t+1+\sigma^2)^2/\sigma^2\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We prove the upper estimates by a moment bound along a walk and
+the lower estimate by two separated surges in demand.
+
+\smallskip\noindent\textbf{Step 1. A moment on a walk.}
+Let $s_0=r\kappa_0\ystar/z$ and $v=\E\sqrt Z=\sqrt z e^{-\sigma^2/8}$.
+By \eqref{eq:onedelivery}, along a chosen incoming walk, capacity
+at a vertex $i$ on the walk is dominated by
+\[
+ \widehat P_i(t)=Z_i(t)
+ \left(r^t s_0+\sum_{s<t}r^{t-s}\widehat P_j(s)\right),
+\]
+using the next vertex $j$ upstream at each recursion. Positions
+on a walk may repeat. Only $t$ edges are needed, and the mark at
+$t$ is independent of all earlier ones. By subadditivity of the
+square root and induction,
+\[
+ \E\sqrt{\widehat P_i(t)}\le\sqrt{s_0}\,v\,[\sqrt r(1+v)]^t .
+\]
+Choose $\Sigma$ so that $\sqrt r(1+v)<e^{-a/2}$ with a fixed
+margin. Since $Y_i\le P_i$, $G_i(0)=0$, $G_i'\le r(G_i+Y_i)$
+and $C_i\le G_i+Y_i$, this proves \eqref{eq:rootmoment}.
+Using $\widehat P_i$ to bound $F_i$ in \eqref{eq:plan} also gives
+an upper bound on $H_i(t)$ depending only on the walk's marks,
+with uniformly bounded square-root moment. Indeed sum the
+square-root bounds with weights $e^{as/2}$ and use
+$e^{a/2}\max\{\sqrt q,\sqrt r\}<1$.
+
+At level $\ell=\lceil\log_K((t/\sigma)^2)\rceil$ above the named
+supplier use a disjoint walk of length $t$ farther upstream at
+each vertex. Each walk thus certifies $H(t)\le e^{at/8}$ with
+probability at least $1/2$ for large $t$. The last paragraph of
+the proof of \cref{lem:tree} applies again. Inequality \eqref{eq:costs}
+is uniform here since $\log Z\le\log z+\sigma|\xi|$, and the
+centring term is $O((1+\ell)(1+\sigma\sqrt{\log(t+2)}))=o(t)$
+as $A\to\infty$ for $t\ge A\sigma^2$.
+
+\smallskip\noindent\textbf{Step 2. A late sale.}
+For $t\ge3$ put $H=t+1+\sigma^2$. At the centre $i$ prescribe
+$Z_i(0)$ of size $e^{-B H}$ and at its suppliers prescribe marks
+of size $e^{B H}$ at dates zero and one. Here and below a prescribed
+size $x$ means the interval $[x,2x]$. At date $t-1$ a customer $v$
+of $i$ will have mark of size $e^{-D H}$ and $i$ will have marks
+of size $e^{F H}$ at both $t-1$ and $t$. Finally all customers
+of $i$ will have marks of size $e^{F H}$ at $t$.
+
+Require every unprescribed mark through $t$ at $i$, its customers
+and the other customers of its suppliers to lie in
+$[e^{-C_0 H},e^{C_0 H}]$. This has probability at least $1/2$
+for large $C_0$ by Gaussian tails and a union bound. A tree ball
+of radius two separates the named vertices. On these tests the
+plans of the customers just listed, through $t$, are bounded by
+$e^{C_1 H}$ by $U'\le qU+wL Z$, independently of $B,D,F$.
+The special low mark of $v$ does not increase this bound. The
+centre's plan, finished goods and the stock $S_{vi}$ are at most
+$e^{C_2 H}$ through the opening of $t-1$, using \eqref{eq:plan}
+and $S_{vi}'\le r(S_{vi}+W_i)$. Thus demand at the suppliers
+from date one to $t-2$ is at most $e^{C_3 H}$.
+
+Choose $B$ large compared with $C_3$ and $\gamma$. As in Step 3
+of \cref{lem:reserves}, the suppliers receive orders of order
+$e^{B H}$ at zero, produce at least $c_2e^{B H}$ at one and
+fill all orders from one through $t-2$. In particular
+$m_i(t-1)\ge e^{-C_4 H}$ by \eqref{eq:input} at $t-2$, since
+$U_i(t-2)\ge q^{t-2}\ystar$. Choose $D$ large enough that $v$'s
+order at $t-1$ exceeds $G_i(t-1)+2c/w$, using
+$U_v(t-1)\ge q^{t-1}\ystar$. For $F$ sufficiently large,
+$P_i(t-1)>2c/w$, and $Y_i(t-1)/Z_i(t-1)$ uses less than half
+of each input. Hence $U_i(t)>2c$, $P_i(t)>2c$ and the final
+high customer marks give $D_i(t)<2c$. Both flows exceed $d$.
+All constants can be chosen in the stated order since $H\ge1$.
+There are only boundedly many special marks. Integrating their
+lognormal densities proves \eqref{eq:highprob}. For $t=0,1,2$
+use fixed neighbourhoods of $z$ as in \cref{prop:b1}, enlarging the
+fixed radius. The corresponding negative log cost is $O(\sigma^2)$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of \cref{th:scale}]
+The bounded-amplitude argument leaves $\sigma\ge\Sigma$.
+For $\sigma\ge C\sqrt l$, Markov's inequality applied to
+\eqref{eq:rootmoment} bounds the probability that $A_+(t,d)\ge m$
+ever occurs by $C' e^{l-\sigma^2/8}$, which tends to zero for
+large $C$.
+
+Suppose $\Sigma\le\sigma\le c_0\sqrt l$. For
+$t\le c_6\sigma\sqrt l$, choose $c_6,c_0$ sufficiently small that
+\eqref{eq:highprob} is at least $e^{-l/2}$ for large $N$.
+There are at least $c_7 N$ disjoint test balls of the fixed
+radius with high probability by \cref{lem:balls}. Thus the number
+of successes has conditional mean at least $c_7m e^{l/2}$, and
+the binomial bound summed over $O(l)$ dates gives the lower bound.
+Here $b_N(\sigma)\sim\sigma\sqrt l$.
+
+For the upper bound use \cref{lem:large} at dates
+$A_2\sigma\sqrt l\le t\le T_*=\lceil A_2\sigma\sqrt{\log N}\rceil$.
+Take $A_2$ large and then reduce $c_0$. Thus $t\ge A\sigma^2$ and
+the required depth fits in $\lfloor\eta\log N\rfloor$ from
+\cref{lem:balls}. The sum in \eqref{eq:counttail} tends to zero
+again, since now $\sigma=O(\sqrt l)$ and the Gaussian sum is
+at most $C(1+\sigma)e^{-c_8A_2^2l}$. At $T_*$ use a union bound
+over all firms to obtain $H_i(T_*)\le e^{aT_*/4}$ simultaneously.
+The mark estimate for \cref{lem:future} still applies since
+$|\log z-\sigma^2/2|\le aT_*/64$ for small $c_0$. This controls
+all dates after $T_*$ and proves the theorem.
+\end{proof}
+
+\subsection{Locating the midpoints}
+
+For both types of test, small changes in a positive amplitude change
+the law of every fixed finite history continuously in total variation.
+Indeed the joint density of the finite array of log productivities
+varies continuously in $L^1$ by Gaussian domination locally in
+$\sigma>0$. This applies even at a threshold carrying an atom of an
+observation. The same continuity holds for the probability of
+permanent passage by any fixed date at fixed $N$. To see this, choose
+a large integer $J$ so that the future mark bounds of
+\cref{lem:future} starting at clock time $J$ hold with probability
+arbitrarily near one uniformly on a compact neighbourhood of the
+amplitude. By \cref{prop:finite}, at a sufficiently late date $n$
+the event $V(n)<e^{-aJ/2}$ has probability arbitrarily near one.
+By finite-history continuity this remains true on a possibly smaller
+neighbourhood. Restart the clock at $J$ at date $n$ and use
+\eqref{eq:later}. All tests past $n+H$ for a rolling window, or
+past $n$ for a count, are then satisfied if $J$ is large enough.
+This bounds the error of finite truncation locally to any tolerance.
+At zero amplitude the first-passage probability by any given date
+tends to zero from the right by continuity at equilibrium, which
+suffices for permanent passage as well.
+
+\begin{proof}[Proof of \cref{th:midpoints}]
+Write $P_N(\sigma)$ for the probability by $T$ of the specified
+passage. We establish upper and lower bounds for both types of test.
+
+\smallskip\noindent\textbf{Step 1. Low noise.}
+For all tests, $P_N(\sigma)\to0$ if $\sigma\le b a_N$ for sufficiently
+small $b>0$. When $T\le\log N$ this follows from \eqref{eq:quiet},
+using $\epsilon$ small enough for the levels in question.
+When $T>\log N$ the probability of any bad mark through $T$
+is at most $CN(T+1)e^{-c_3/\sigma^2}=o(1)$ for $b$ sufficiently
+small in terms of $p$. Apply \cref{lem:stable}.
+
+\smallskip\noindent\textbf{Step 2. The average tests.}
+If $B a_N\le\sigma\le\Sigma$ for large $B$, all vertices satisfy
+the assumptions of \cref{lem:tree} from $T-H+1$ up to the date in
+\eqref{eq:global} if this range is nonempty, with high probability.
+For each such $t$, $\E(W_i(t)\mid\mathcal G)\le C e^{-c_1 t}$
+by \eqref{eq:onefirm}, \eqref{eq:moment} and Cauchy--Schwarz.
+The Markov bounds for the averages are summable with tail $o(1)$
+from $T-H+1$ on. Use \cref{lem:future} for the remaining dates.
+
+For $\sigma\ge\Sigma$ we can bound mean output uniformly in time
+by $C e^{-\sigma^2/8}$, since $Y_i\le\sqrt{L Z_i U_i}$,
+$Z_i(t)$ is independent of $U_i(t)$, and
+$\sup_{t,i}\E U_i(t)\le\ystar+Lz$. The bound carries over to $C_i$
+by $C_i\le Y_i+G_i$ and convolution. Also
+$\E(Y_i^2+C_i^2)\le C e^{\sigma^2}$ since $Y_i\le L Z_i$ and
+$C_i\le c$. Interpolating with \eqref{eq:rootmoment} gives for
+$X=Y_i(t),C_i(t)$
+\[
+ \E X\le(\E\sqrt X)^{2/3}(\E X^2)^{1/3}\le C e^{-c_2 t+C_2\sigma^2}.
+\]
+For $t\ge A\sigma^2$ this decays exponentially in $t$ with $A$
+large. For $t<A\sigma^2$ the uniform bound $C e^{-\sigma^2/8}$
+does so as well, with a smaller rate. This proves $P_N(\sigma)\to1$
+throughout $\sigma\ge B a_N$. Continuity proves the average assertion.
+
+\smallskip\noindent\textbf{Step 3. The count tests.}
+If $T\gg l^{1/3}$, then $a_N\ll T/\sqrt l$.
+By \cref{th:scale} the probability tends to one throughout
+\[
+ B a_N\le\sigma\le b\,\min\{T/\sqrt l,\sqrt l\}
+\]
+for large $B$ and small $b>0$. Indeed $\sigma^2\log N\ge B^2$ and
+$c_2 b_N(\sigma)\le c_2(B^{-2}+b)T$ with $c_2$ from
+\eqref{eq:scale}. This proves the assertion on the smallest midpoint.
+If $T\ll l$, the probability tends to zero again throughout
+$B T/\sqrt l\le\sigma\le b\sqrt l$ by the lower bound in
+\eqref{eq:scale}, and to one for $\sigma\ge B\sqrt l$ by the last
+assertion of \cref{th:scale}. The three intervening intervals are
+disjoint for large $N$. Decreasing $b$ and increasing $B$ to
+work in all four probability bounds gives \eqref{eq:three} by
+continuity. If $T\gg l$, the probability
+tends to one for all $\sigma\ge\Sigma$ by summing
+$C e^{l-c_1 t}$ from $T$ on in \eqref{eq:rootmoment}.
+Together with the bounded-amplitude estimate this proves the last
+assertion.
+\end{proof}

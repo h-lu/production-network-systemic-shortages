@@ -1,0 +1,145 @@
+\section{Sampling and finite checks}\label{sec:sampling}
+
+The numerical experiment needs a uniform simple graph and independent
+productivity fields. We give the sampling law and the confidence
+calculation so that both can be distinguished from numerical fidelity
+of a trajectory.
+
+\subsection{Sampling a simple regular directed graph}
+
+Represent a graph by rows of distinct supplier labels, one row per
+buyer. With $m$ rows still missing, let $d_j$ be the number of
+unused slots of supplier $j$. Thus $\sum_j d_j=mK$. Choose a missing
+buyer $i$ with largest $d_i$ among missing buyers, breaking ties
+using only the past. Since at most $(N-m)K$ slots belong to labels
+outside this set,
+\[
+ d_i\ge l_m=\left\lceil K(2m-N)_+/m\right\rceil .
+\]
+The number of legal $K$-subsets of slots for that row is
+$e=[x^K]\prod_{j\ne i}(1+d_j x)$, which enforces distinct labels
+and excludes loops. An upper bound $U_m$ is the same coefficient
+for $N-1$ integers as equal as possible with sum $mK-l_m$.
+Indeed the coefficient is nondecreasing in each coordinate.
+At fixed sum, balancing two coordinates differing by at least two
+increases their product and preserves their sum, so cannot decrease
+the coefficient.
+
+Continue with probability $e/U_m$, restarting from the beginning
+on rejection. Conditional on continuation, choose a uniform
+legal subset of slots by local rejection of invalid choices, record
+the labels and remove those slots. For any legal row $J$ the
+probability of continuing and choosing it is $\prod_{j\in J}d_j/U_m$.
+For a given complete legal graph the product along its construction
+is $(K!)^N/\prod_{m=1}^N U_m$ regardless of the induced row order.
+This proves uniformity conditional on acceptance and termination
+almost surely under ideal independent random choices.
+
+For unit $i=0,\ldots,8191$ use the 64-bit Mersenne Twister with
+seed $2612294720000+i$ for graph choices, rejecting the short
+remainder of the integer range before modular reduction.
+Use NumPy's PCG64DXSM with seed $2612294730000+i$ for a date-major
+$500$ by $750$ array of standard normals. The first 250 rows are
+used here. The full field fixes the draws for the larger design,
+which also allowed 250 dates after a late signal. All checks and
+plots in \cref{sec:evidence} use the common original calendar.
+
+\subsection{Simultaneous intervals for changes in service}
+
+Write $X_i\in[-1,1]$ for a paired difference in a draw and
+$\mu=\E X_i$ under the specified law. For $s\in\{-1,1\}$,
+$\lambda\in\{2^{-j}:0\le j\le7\}$ and $n$ independent draws,
+\[
+ \E\prod_{i=1}^n(1+\lambda s X_i)=(1+\lambda s\mu)^n .
+\]
+Thus by Markov's inequality, except with probability at most
+$1/Q$ per test, where $Q=22{,}400{,}000$,
+\begin{equation}\label{eq:bounds}
+ s\mu\ge
+ \frac{\big(Q^{-1}\prod_{i=1}^n(1+\lambda sX_i)\big)^{1/n}-1}{\lambda}.
+\end{equation}
+If $1+\lambda s\mu=0$, the product vanishes almost surely and
+\eqref{eq:bounds} holds with equality.
+Use the largest bound per sign and negate the negative-sign bound
+for the upper endpoint. The rows reported here use $n=8192$.
+No independence across policies, signals, dates or signs is needed.
+
+The error charge retains the larger design. It allowed nine starting
+conditions (the initial setting, three signals, five sensitivities),
+six paired comparisons per condition and 250 horizons plus three
+event contrasts. It also allowed forty calendar comparisons of four
+outcomes, and two tails for each of $9\cdot5\cdot3+3$ event levels.
+The resulting test count was
+$16(9\cdot6\cdot253+40\cdot4)+2(9\cdot5\cdot3+3)=221428$.
+Even charging $224000$ tests gives family error at most $0.01$.
+In particular the interval claims in \cref{sec:evidence} use only
+a subset of this allowance. Counts and the decomposition of physical
+units are descriptive.
+
+For the displayed sampling results the factors in \eqref{eq:bounds}
+were also checked as integer products. For each selected sign and
+power, round signed observations down on a grid of mesh $10^{-12}$
+before averaging, using opposite rounding for subtracted terms.
+Allow a further downward error of $5\cdot10^{-8}$ per paired
+observation, respecting $[-1,1]$. If $x_i/D$ is the resulting lower
+bound, with $D=10^{12}h$ for $h$ averaged daily observations and
+$D=10^{12}$ for a single summary, a proposed signed endpoint $e$
+with eight decimal places passes when
+\[
+ \prod_i(2^j D+x_i)> Q(2^j D+De)^n .
+\]
+All 526 sides of the 263 retained comparisons passed. Percentage
+intervals in the text are rounded further outwards.
+
+Let $A$ be the event that every computed paired fill difference
+is within $5\cdot10^{-8}$ of its exact value, and $M$ the event
+that some reported interval misses its exact population mean.
+On $A$, $x_i/D\le sX_i$, so each checked nonnegative factor is
+at most its counterpart for the exact difference. A missed mean
+on $A$ therefore implies failure of \eqref{eq:bounds} for at least
+one sign and power in the original family. Under the ideal sampling
+law the union bound gives
+\[
+             \PP(M\cap A)\le 224000/Q=0.01 .
+\]
+This argument bounds neither $\PP(A^c)$ nor the conditional
+probability $\PP(M\mid A)$ by $0.01$. Selecting a power after
+observing the data is covered by counting all eight powers per sign.
+
+\subsection{Checks on numerical accuracy}
+
+Regeneration from the seeds in binary64 arithmetic reproduced
+all retained summaries byte for byte in the recorded environment.
+A separate implementation in extended precision generated each of the six
+calendar policies and the two immediate choices at each of five
+sensitivity settings. It used the same graph and standard normal
+arrays, reversed the order of several summations and evaluated
+material use as $\min\{m_i,L,U_i/Z_i\}$. All graph and normal
+array fingerprints matched after regeneration from seeds.
+All 24,576 signal dates and 147,456 first-hit dates, including
+censored records, agreed. Maximum absolute discrepancies were
+below $4.63\cdot10^{-11}$ for daily fill differences and
+$1.73\cdot10^{-12}$ for mean policy fills.
+
+For the three immediate policies, write $a,b,d,e$ for the four
+terms on the right of \eqref{eq:ledger} before subtraction, and
+$f=\langle\bh\rangle$. The extended replay stored these five
+summaries in binary64. It evaluated $((a-b)-d)-e$ in binary64
+and subtracted $6f$ in extended precision. The maximum absolute
+residual over draws and policies was about $2.00\cdot10^{-15}$.
+On the original binary64 panel, evaluating $a-(b+d+e)-6f$
+in binary64 gave about $1.11\cdot10^{-14}$. These residuals
+measure balance in the stored summaries. Neither bounds the
+errors in the trajectories.
+
+Some positive outputs were smaller than $10^{-1092}$ in extended
+precision, well below the binary64 range. This matters for an
+exact-zero test. The numerical results refer to the stated positive
+cutoffs. Agreement across the two implementations checks the retained
+observations without providing a rigorous rounding enclosure of every
+intermediate state. Agreement of the replays does not certify $A$.
+The analytic inequalities,
+including \eqref{eq:gainchance}, use no simulated
+sample. The accompanying checks evaluate their rational inequalities
+exactly and enclose elementary functions and normal probabilities
+by real ball arithmetic.

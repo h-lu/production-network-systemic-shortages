@@ -1,0 +1,16 @@
+verified networks and normal fields 8192
+matched signal dates 24576
+matched passage dates (includes censoring) 147456
+max absolute difference daily 4.62249127864e-11
+max absolute difference policy 1.72845071589e-12
+max absolute difference other 2.69145816745e-13
+max absolute difference passage 0
+max absolute difference trigger 0
+max absolute difference amounts 1.07283071316e-11
+minimum log10 production -1092.69155506
+minimum relative to maximum cutoff 2.70279606762e-05
+minimum ten-date mean fill vs .17 2.39843402493e-07
+minimum gross vs half 5.01007415305e-08
+minimum plan vs half 1.24582642643e-07
+minimum material vs .01 3.4459288384e-09
+maximum physical balance residual 1.99840144433e-15

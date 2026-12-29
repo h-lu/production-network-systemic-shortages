@@ -1,0 +1,219 @@
+\section{The depth of the shortage and the rank of the firm}\label{sec:intensity}
+
+At fixed productivity the order for each input is at most
+$\highb U_i/Z_i$ by \eqref{eq:orders}. Eventually a firm can exhaust
+an input every period, even as its plan falls geometrically. To see
+the effect on production we need to count how often a factor of the
+order of the plan enters the quantity delivered. Throughout this
+section we use the opening \eqref{eq:initial} and a fixed $\sigma>0$.
+
+\subsection{Production after inventories run down}
+
+The same logarithmic rate governs output and household deliveries.
+It holds at a typical vertex and, later, simultaneously throughout
+the graph. Write $s_N=\lceil(\log N)^{2/3}\rceil$.
+
+\begin{theorem}\label{th:log}
+With probability one on $\Tree$, the following limits hold
+for every array satisfying \eqref{eq:choices}.
+\begin{equation}\label{eq:log}
+ U_o(t)/q^t\longrightarrow A_o\in[\ystar,\infty),\qquad
+ \frac{\log Y_o(t)}{t^2},\ \frac{\log C_o(t)}{t^2}
+                   \longrightarrow-\lambda .
+\end{equation}
+Here $A_o$ can depend on the array. For every $\delta>0$ the probability
+that either logarithm differs from $-\lambda t^2$ by more than
+$\delta t^2$ for some array is at most $C e^{-c_\delta t^2}$.
+The same probability bound holds conditionally at any vertex $i$
+of a finite graph where every vertex within distance $t+2$ of $i$
+satisfies the tree hypothesis of \cref{lem:tree} at depth $D(t,\sigma)$.
+Moreover, for any sequence $h_N/\sqrt{\log N}\to\infty$,
+\begin{equation}\label{eq:uniformlog}
+ \sup_{\eqref{eq:choices}}\ \sup_{t\ge h_N}\ \max_{i,\ B=Y,C}
+ \left|t^{-2}\log B_i(t)+\lambda\right|
+                       \ \xrightarrow{\PP}\ 0 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We derive deterministic estimates with a starting date $T$ for the
+small-state bounds, and then choose $T$ according to the probability
+estimate required.
+
+\smallskip\noindent\textbf{Step 1. A lower bound from replenishment.}
+Fix $\beta=a/8$ and $C_0$ large. Suppose for $0\le u\le t$ within
+distance $t+2$ of $i$ that
+\begin{equation}\label{eq:basebounds}
+ |\log Z_v(u)|\le\beta T/8,\qquad W_v(u)\le e^{C_0 T}.
+\end{equation}
+Here $T$ is a positive integer. Then $D_v\le e^{CT}$ within distance
+$t+1$, and $\alpha_v\ge e^{-CT}\min\{1,Y_v\}$. At vertices within
+distance $t$, \eqref{eq:input} gives
+\[
+ \min\{1,Y_v(u+1)\}\ge e^{-CT}q^u
+              \min_{j\in\sups(v)}\min\{1,Y_j(u)\},\qquad u<t .
+\]
+In fact the right side bounds the next plan, labour capacity and
+each next input times productivity from below. Since
+$Y_v(0)\ge e^{-CT}$, iteration from the final date to the initial
+one gives, for both $B=Y,C$,
+\begin{equation}\label{eq:loglower}
+ \log B_i(t)\ge-\lambda t(t-1)-CT(t+1).
+\end{equation}
+Only \eqref{eq:basebounds} is needed here, even for $t<T$.
+
+\smallskip\noindent\textbf{Step 2. Exhaustion at every date.}
+Suppose in addition, within distance $t+1$, that
+\begin{equation}\label{eq:smallness}
+ W_v(u),\ S_{vj}(u)\le e^{-\beta u}\qquad(T\le u\le t)
+\end{equation}
+for large $T$. From $T+1$ onwards $G_v=0$, $m_v<L$ and $P_v<c$.
+At a vertex within distance $t$ put $x_v=m_v/U_v$ and choose
+a minimizing supplier $j$. If $P_v>U_v$, then
+$F_v=P_v$ since $D_v\ge c$ and $G_v=0$. Hence $U_v'\ge U_v$.
+Using \eqref{eq:product} on that input gives
+\[
+ x_v'\le r x_v+C e^{-7\beta u/8}.
+\]
+At $T+1$ the ratio is at most $e^{CT}$ by \eqref{eq:input}.
+Consequently $P_v\le U_v$ by time $C_1T$ if $t\ge C_1T$.
+Indeed, otherwise the geometric recursion gives
+$x_v<e^{-\beta T/8}$ there, contrary to $Z_v x_v>1$.
+
+When $P_v\le U_v$, production exhausts the selected input. Thus
+\begin{equation}\label{eq:binding}
+ x_v'\le \frac{r X_{vj}}{qU_v}\le C e^{-7\beta u/8},\qquad
+ P_v'/U_v'\le C e^{-3\beta u/4}.
+\end{equation}
+Capacity continues to bind, although the minimizing input may change.
+After the first such update,
+$U_v'/U_v=q+wP_v/U_v=q+O(e^{-\beta u/2})$, so the product of the
+relative corrections to $q$ stays bounded. In particular $U_v(u)\le e^{CT}q^u$
+from $C_1T+1$ onwards. On each of these dates the supplier has
+$G_j=0$. Applying \eqref{eq:product} on the exhausted input gives
+\begin{equation}\label{eq:iterlog}
+ Y_v(u+1)\le r Z_v(u+1)X_{vj}(u)
+            \le e^{CT}q^u\max_{j\in\sups(v)} Y_j(u).
+\end{equation}
+Iteration over at most $t$ edges and $C_i(t)\le Y_i(t)$ yield
+\begin{equation}\label{eq:logupper}
+ \log B_i(t)\le-\lambda t(t-1)+CT(t+1)
+ \qquad(t\ge C_1T+1).
+\end{equation}
+The error absorbs the first $O(T)$ omitted factors of $q^u$, whose
+logarithms sum to $O(T^2)$. This repeated multiplication by $q^u$
+is the source of the quadratic exponent.
+
+\smallskip\noindent\textbf{Step 3. Local and uniform probabilities.}
+Take $T=\lfloor\theta t\rfloor$ for a small fixed $\theta>0$.
+At each date $u\in[T,t]$ use \cref{lem:tree} for all vertices of
+the ball of radius $t+2$. On success $H_v(u)\le e^{au/4}$.
+The test at $T$ bounds all earlier $W_v$, and convolution of the
+input updates as in \cref{lem:future} gives \eqref{eq:smallness}.
+Including the Gaussian test in \eqref{eq:basebounds}, the probability
+of failure is at most $C(t+1)\mathcal B(t+2)e^{-c_1 T^2}$.
+This proves the probability bound upon choosing $\theta$ small
+enough in \eqref{eq:loglower} and \eqref{eq:logupper}. These tests
+use marks in a ball of radius at most $t+3+D(t,\sigma)$ and work
+for every array. On $\Tree$, summability gives the logarithmic
+limits. It also gives $P_o(t)/U_o(t)\le Ce^{-\beta t/2}$ eventually
+by \eqref{eq:binding}. Since $U_o(t)/q^t$ is nondecreasing, the
+product bound in Step 2 proves the remaining limit.
+
+For \eqref{eq:uniformlog} let $T_*$ be the date in
+\eqref{eq:global}, of order $\sqrt{\log N}$. With high probability
+\eqref{eq:smallness} holds everywhere from $T_*$ on and
+$W_v(u)\le e^{aT_*/4}$ before $T_*$. Summing Gaussian tails over
+all vertices and all dates, we also have with high probability
+\[
+ |\log Z_v(u)|\le(\beta/8)A_3\sqrt{\log N+\log(u+2)}
+\]
+for large $A_3$. At each $t\ge h_N$ choose
+$T=\lceil T_*+A_3\sqrt{\log N+\log(t+2)}\rceil$. Then $T/t\to0$
+uniformly, as required.
+\end{proof}
+
+In particular the opening inputs tend to zero on $\Tree$ almost
+surely by \eqref{eq:smallness}, and $W_o(t)$ does too. On a fixed
+finite graph under the reference policy from \eqref{eq:initial},
+\eqref{eq:log} holds at every vertex. Indeed \cref{prop:finite}
+gives eventual \eqref{eq:smallness} and a finite bound on past states,
+and $\max_{v,u\le t}|\log Z_v(u)|=o(t)$ almost surely. Apply the
+deterministic argument for a sequence $\theta\downarrow0$.
+
+\subsection{Counts and passage times}
+
+The probability estimates now give bounds on entire counts of
+operating firms. The next statement separates their small number
+from the very low activity of the rest.
+
+\begin{corollary}\label{cor:counts}
+For some $b,B,t_*,b_0>0$, with high probability uniformly over
+\eqref{eq:choices},
+\begin{align}
+ N^{-1} A_+(t,e^{-bt^2})&\le e^{-bt^2} &&(t\ge t_*),\notag\\
+ N^{-1} A_-(t,d_0)&\ge e^{-B(t+1)^2} &&(0\le t\le b_0\sqrt{\log N}).
+ \label{eq:active}
+\end{align}
+\end{corollary}
+\begin{proof}
+On the graph event of \cref{lem:balls}, the depth for
+\cref{th:log} fits at all vertices through $s_N$. At each date
+$t\le s_N$ let $F_t$ be the fraction of failures of the local tests
+in Step 3 of that proof for $\delta=\lambda/2$. Conditionally on the
+graph, $\E F_t\le Ce^{-c_1t^2}$ and $\Var F_t\le Ce^{Ct}/N$ because
+the tests are independent on disjoint balls. Choose $0<b<\min\{c_1,\lambda/2\}$
+and $t_*$ so large that $\E F_t\le e^{-bt^2}/2$ for $t\ge t_*$.
+For $t_*\le t\le b_1\sqrt{\log N}$ use Chebyshev's inequality and
+sum $Ce^{Ct+2bt^2}/N$, which tends to zero for small $b_1>0$.
+For $b_1\sqrt{\log N}<t\le s_N$ sum the Markov bounds
+$C e^{-(c_1-b)t^2}$. For later dates use \eqref{eq:uniformlog}.
+The lower bound follows by summing the error estimates in \eqref{eq:many}
+with $b_0$ small enough that $M_t\ge N^{1/2}$ throughout the range.
+\end{proof}
+
+The count upper bound alone loses the leading constant at very
+low cutoffs. To recover it, the exceptional fraction must be
+compared with the required rank.
+
+\begin{proof}[Proof of \cref{th:rank}]
+For the upper bound in \eqref{eq:rank} take
+$t\ge c_2\sqrt{l_N+u_N}$ with $c_2$ large. Then
+$e^{-bt^2}<d_N$ and $N e^{-bt^2}<m_N$ for all large $N$.
+Apply \eqref{eq:active}. For the lower bound when $l_N\ge u_N$,
+take $c_1$ so small that $t\le c_1\sqrt{l_N+u_N}$ implies
+$t\le b_0\sqrt{\log N}$ and $B(t+1)^2<l_N$ for large $N$.
+The second estimate in \eqref{eq:active} rules out first passage.
+
+Suppose $u_N\to\infty$. We prove that for any fixed $0<\epsilon<1$,
+through $t_-=\lfloor(1-\epsilon)\sqrt{u_N/\lambda}\rfloor$
+at least $\rho N$ firms have both flows at least $d_N$, with high
+probability. Choose $\delta>0$ with
+$(\lambda+\delta)(1-\epsilon)^2<\lambda$.
+From any large fixed date $R$ through $\min\{s_N,t_-\}$, it suffices
+that the exceptional fraction for \cref{th:log} is at most $1-\rho$.
+The probability of failure on good graphs is at most
+\[
+ (1-\rho)^{-1}\sum_{t\ge R} C e^{-c_\delta t^2}
+\]
+by Markov's inequality. For $t\ge s_N$ use \eqref{eq:uniformlog}.
+On the first $R$ dates only finitely many local buffer coordinates
+can affect either flow at a vertex. Their joint range is compact,
+so by continuity and \eqref{eq:input} the smaller flow has a strictly
+positive minimum over these coordinates and dates. The probability of this
+minimum being below $d_N$ tends to zero uniformly over the finitely
+many ball types. Apply Markov's inequality again, then let $R\to\infty$.
+This proves the lower bound also when $u_N>l_N$.
+
+Finally suppose $l_N=o(u_N)$ and put
+$t_+=\lceil(1+\epsilon)\sqrt{u_N/\lambda}\rceil$. Reduce $\delta$
+so that $(\lambda-\delta)(1+\epsilon)^2>\lambda$. At all dates
+from $t_+$ through $s_N$, the chance of at least $m_N$ firms
+exceeding or meeting the cutoff in either flow is bounded in total by
+\[
+ e^{l_N}\sum_{t\ge t_+}Ce^{-c_\delta t^2}=o(1)
+\]
+on good graphs. For later dates use \eqref{eq:uniformlog}, also if
+$t_+>s_N$. Together with the lower estimate at $t_-$ this gives
+the equivalence for both times.
+\end{proof}

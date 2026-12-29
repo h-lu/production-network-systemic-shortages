@@ -1,0 +1,9 @@
+exact opening, increase 1/20 next output of buyer, old / unilateral / common 1503/232 6358995/979678 707855/109272
+exact opening, increase 2/5 next output of buyer, old / unilateral / common 1503/232 867033/131950 97637/15080
+exact opening, increase 6/5 next output of buyer, old / unilateral / common 1503/232 343989/51214 118563/18328
+equilibrium, firm balances and displacement checked on complete reciprocal graph
+quantity identity, exact buyer comparisons 600 positive 42
+strict capacity endpoints and capped supply checked
+equation replay from date zero 0 signal dates 250 250 250 all six policies matched
+equation replay from date zero 1 signal dates 189 148 201 all six policies matched
+verified

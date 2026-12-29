@@ -1,0 +1,209 @@
+\section{Return from large stocks and plans with nonbinding labour}\label{sec:return}
+
+When $L=\infty$, a large order at a supplier with ample inputs can
+increase its plan by an arbitrarily large amount. The proof of
+\cref{prop:finite} requires a bound on growth over a block of dates.
+Write $x=(U,G,S)$ and let $\|x\|$ be the sum of its coordinates.
+Dividing all quantities by $R$ divides the household order by $R$
+in \eqref{eq:cap}--\eqref{eq:plan}. We use the limiting map at
+$c=0$ to control the dynamics at large $R$. This limit is only
+used in this appendix. At zero demand put $\alpha_j=1$. Each
+shipment is bounded by the corresponding order, so the state
+update is continuous in the state and in $c\ge0$, even at $D_j=0$.
+
+\begin{lemma}\label{lem:drift}
+Fix a strongly connected component of an admissible finite graph,
+$\sigma>0$, the reference policy and $L=\infty$. For fixed $c>0$
+there are $n\ge1$, $p>0$, $\theta<1$ and $C<\infty$ such that
+\[
+                    \E_x\|x_n\|^p\le\theta\|x\|^p+C
+\]
+for every nonnegative starting state $x$ on the component.
+\end{lemma}
+
+To prove this, we first show that from every direction at $c=0$
+there is a positive probability of sustained decay. The probability
+need not have a common positive lower bound.
+
+\begin{lemma}\label{lem:directions}
+Under the conditions of \cref{lem:drift} except that $c=0$, for every
+$x\ne0$ the following event has positive probability.
+\begin{equation}\label{eq:ratezero}
+ \limsup_{t\to\infty}t^{-1}\log\|x_t\|\le\log\max\{q,r\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+It suffices to obtain the rate for $W$ at one vertex. The argument
+for \eqref{eq:filter} uses only $X_{ij}\le W_j$, which is still true.
+Almost surely the largest productivity through date $t$ is $e^{o(t)}$
+by Gaussian tails. For each $0<a<-\log\max(q,r)$ we may therefore
+apply \eqref{eq:filter} along fixed paths to all vertices and
+then to all input stocks. Letting $a$ increase to the endpoint gives
+\eqref{eq:ratezero}. We first consider zero coordinates, then give
+two constructions according to the relative sizes of $q$ and $r$.
+
+\smallskip\noindent\textbf{Step 1. Reaching positive inputs.}
+A positive plan stays positive. If with positive probability some
+plan stays zero forever, the corresponding $W$ decays at least as
+fast as $r^t$. Otherwise wait for the first date with all plans
+positive. A directed cycle with all its internal input stocks along
+the cycle zero and all its finished stocks zero remains unable to
+produce, so its plans decay by $q$.
+
+In the absence of such a cycle, for more dates than there are
+vertices choose productivities high enough at every step that
+every positive input retains a positive remainder. A zero input
+has a strictly positive order. For it to stay zero, its supplier
+must have zero finished stock and a missing input at the preceding
+opening. Tracing a persistent zero back through these missing
+inputs would give a walk containing a cycle. All these inputs
+were zero initially, since positive ones were preserved. Each
+supplier along the walk also had zero finished stock initially,
+since its outgoing zero persisted from the first date. This
+contradicts the cycle exclusion. The finitely many choices have
+positive probability. Once all inputs are positive, every firm
+produces and \eqref{eq:input} preserves positivity.
+
+\smallskip\noindent\textbf{Step 2. Vanishing orders for $q<r$.}
+Restart time at this positive state. Choose $q/r<\eta<1$ and require
+$Z_i(s)\ge H\eta^s$ at every vertex for all $s\ge0$. The probability
+is positive by independence and summability of the lower tails.
+If plans decay by $q$, cumulative consumption of each input in units
+of $r^s$ is at most
+\[
+                   \frac{U_i(0)}H\sum_{s\ge0}(q/(r\eta))^s .
+\]
+Choose $H$ so large that $b=1+\kappa_0$ times this bound is below
+half of each opening stock. Induction now gives zero orders and
+$U_i(s)=q^s U_i(0)$. The bound on $G_i$ follows by convolution.
+
+\smallskip\noindent\textbf{Step 3. Preparing a cycle for $q\ge r$.}
+Choose a shortest directed cycle $\mathcal C_0$. An extra internal
+arc would shorten it. Thus each member has one supplier and one
+customer on the cycle and at least one of each off it. Measure
+quantities at date $s$ in units of $q^s$ from now on, keeping
+the same symbols. Then $U'=U+(w/q)F$ and stocks are carried forward
+with factor $\rho=r/q\le1$.
+
+For arbitrarily large $M$ we can reach the following bounds in
+a fixed number of steps. Here $j\to i$ ranges over cycle arcs,
+$k$ over outsiders and stock bounds apply on existing arcs. All
+constants are positive and independent of $M$.
+\begin{equation}\label{eq:prepare}
+\begin{aligned}
+ u_-\le U_i\le u_+,\quad G_i=0,\quad
+ S_{ij}\le C_1/M,\quad S_{ik}\ge c_1M,\\
+ U_k\ge M,\qquad S_{kj}\le C_1 .
+\end{aligned}
+\end{equation}
+First raise each outside plan above $M$ in turn. At the selected
+vertex choose productivity high enough for the required capacity.
+At all others choose it so low that capacities are below one and
+the selected firm's customers order enough to cover the required
+forecast and its existing surplus. This is possible by positivity
+of plans and inputs and absence of loops. Plans cannot fall in
+these units. Cycle plans, cycle surpluses and stocks of goods made
+on the cycle stay bounded independently of $M$ since cycle capacities
+stay below one.
+
+Next choose high productivities off the cycle so that every outsider
+produces at least $M$ and places no orders. On the cycle take $bU_i/Z_i$
+close to a common $H_1>M$ so large that all cycle orders lie in
+$[H_1/2,2H_1]$ and cycle capacities are below one. By proportional
+allocation each outside supplier sends at least $M/(4K)$ to each
+of its cycle customers. All cycle surpluses drain to zero. On the
+following date take cycle productivities in a fixed low interval
+bounded away from zero. For large $M$ the internal input is the
+smallest and is exhausted. Outside productivities near $z$ give
+every cycle supplier an outside order of at least a constant times
+$M$, since the stock of its good is bounded. The order from its
+cycle customer is bounded, so the internal delivery is $O(1/M)$.
+These choices prove \eqref{eq:prepare}. They can be imposed on
+open intervals of positive probability, with strict margins at
+each choice.
+
+\smallskip\noindent\textbf{Step 4. Continuing the diversion of supply.}
+Number dates $n$ from \eqref{eq:prepare}. Fix $H_2>\max\{2,-\log\rho\}$
+and choose $D$ large so that $Z_i(n)\le De^n$ for every cycle firm
+and $n\ge0$ with probability at least $3/4$. For each cycle supplier
+$j$ choose an outside customer $k(j)$. Define
+\[
+ B_n=\max_{j\to i\text{ on }\mathcal C_0} Z_j(n)
+ \min\left\{1,\frac{2(u_++1)}{\sqrt M Z_i(n)}
+                 +\ind_{\{Z_{k(j)}(n)>\sqrt M\}}\right\}.
+\]
+The $B_n$ are independent and identically distributed. By domination
+by the largest cycle productivity, $\E B_0\to0$ as $M\to\infty$.
+With probability at least $3/4$ for large $M$ we have
+$\prod_{\ell<n} B_\ell\le e^{-H_2 n}$ for every $n\ge1$,
+since the probability of any failure is bounded by
+$\sum_{n\ge1}(e^{H_2}\E B_0)^n$. Work on the intersection of
+the two events.
+
+For the largest internal stock $s_n$ we show $s_n\le h_1 e^{-H_2n}$
+with $h_1$ small, choosing $M$ large last. Assume this through $n$,
+with no preceding carryover of finished stocks on the cycle.
+Using $Y_j(\ell),F_j(\ell)\le De^\ell s_\ell$, we have
+\[
+\begin{aligned}
+ U_i(n)&\le u_++(w/q)\sum_{\ell<n}De^\ell s_\ell\le u_++1,\\
+ S_{ik}(n)&\ge \rho^n\left(c_1M-\sum_{\ell<n}\rho^{-\ell}s_\ell\right)>s_n,\\
+ S_{kj}(n)&\le C_1+\sum_{\ell<n}De^\ell s_\ell\le C_1+1 .
+\end{aligned}
+\]
+Since $De^n s_n<u_-$, the internal input is exhausted. Also
+$O_{ij}\ge b u_-/(De^n)-s_n>De^n s_n$, so $G_j(n+1)=0$.
+When $Z_{k(j)}\le\sqrt M$, the outside order is at least
+$b\sqrt M/2$. Comparing this with $O_{ij}\le b(u_++1)/Z_i$
+gives $X_{ij}\le B_n s_n$. The same bound follows from $X_{ij}\le Y_j$
+for the remaining marks. Thus $s_{n+1}\le B_n s_n$, closing the
+induction by the product estimate and $s_0\le C_1/M$. The cycle
+plans are bounded in units of $q^s$, as required.
+\end{proof}
+
+\begin{proof}[Proof of \cref{lem:drift}]
+At $c=0$ the normalized state $u_t=x_t/\|x_t\|$ evolves as a Markov
+chain on the unit simplex by homogeneity. Indeed, for nonzero $x$,
+\begin{equation}\label{eq:normratio}
+ [C(1+\max_i Z_i^{-1})]^{-1}\le\|x_1\|/\|x\|\le C(1+\max_i Z_i).
+\end{equation}
+For the lower bound use $U_i'\ge qU_i$ and bound the total amount
+consumed from inputs and demanded from suppliers by $C\sum_i U_i/Z_i$.
+For the upper bound use $F_i\le Z_i m_i$ and $X_{ij}\le W_j$.
+The upper bound is valid at every $c\ge0$. By continuity and
+dominated convergence, the transition operator on directions
+preserves continuity and $g(u)=\E_u\log\|x_1\|$ is bounded and
+continuous at $c=0$.
+
+For any stationary direction law $\pi$, start at $u_0\sim\pi$.
+The conditional probability of \eqref{eq:ratezero} given the history
+through opening $t$ is $p_0(u_t)$, its probability starting from
+that direction. A finite prefix and a constant rescaling do not
+affect the rate. These probabilities converge almost surely to
+the event indicator by bounded martingale convergence. Since
+their distribution is constant and $p_0$ is everywhere positive
+by \cref{lem:directions}, the event has probability one. The averages
+of the step log ratios have uniformly bounded second moments by
+\eqref{eq:normratio}. Hence by uniform integrability
+\[
+              \int g\,d\pi\le\log\max(q,r)=:-b_*<0 .
+\]
+
+For some $n$ we must have $\sup_{\|u\|=1}\E_u\log\|x_n\|\le-nb_*/2$.
+Otherwise take starting directions violating this bound for lengths
+tending to infinity. The expected occupation measures
+$n^{-1}\sum_{t<n}\mathcal L(u_t)$ have a weakly convergent subsequence
+by compactness. Testing against a continuous function and telescoping
+shows the limit is invariant. Its integral of $g$ is at least
+$-b_*/2$, a contradiction. For this fixed $n$, \eqref{eq:normratio}
+gives uniform exponential moments of the absolute log ratio over
+the block. Taylor expansion at $p=0$ then gives
+$\sup_{\|u\|=1}\E_u\|x_n\|^p<1$ for small $p>0$.
+
+Starting from $Ru$ at the original $c>0$ and dividing by $R$ gives
+the process from $u$ with order $c/R$. The strict moment bound
+persists uniformly for large $R$ by compactness, continuity of the
+finite updates and domination by the upper bound in \eqref{eq:normratio}
+iterated $n$ times. That bound also gives a finite uniform moment
+on bounded starts, proving the lemma.
+\end{proof}

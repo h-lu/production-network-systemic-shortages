@@ -1,0 +1,382 @@
+\section{Economy-wide fluctuations at long horizons}\label{sec:long}
+
+At a horizon of order $N^{3/2}$, for example, the midpoint in
+\cref{th:midpoints} occurs at noise of order $1/\sqrt{\log N}$.
+The tree approximation in \cref{th:window} no longer covers the
+transition. We show that on this scale the last few producers,
+the typical firm and households can all register a crisis within
+a short interval on each history. Its location can vary so much
+between histories that the variance of aggregate production is
+of the same order as the square of its mean.
+
+We retain \eqref{eq:calibration} and the reference policy.
+Fix $0<\delta\le10^{-10}$ and the rolling levels
+$0<d_C<f_*$, $0<d_Y<g_*$ from \eqref{eq:levels}.
+Consider the following collection $\mathcal A(m,H)$ of first and
+permanent passage times.
+\begin{itemize}
+\item Use \cref{def:rank} at cutoff $\delta$, all four flows
+and all ranks from $1$ to $m$.
+\item Test the rolling averages of $\by/\ystar$ and $\bh$ below
+$d_Y$ and $d_C$, respectively, with window $H$.
+\item Test $\sum_i J_i(t)<k$ for each $1\le k\le N$, using
+\eqref{eq:joint} with the same $H$.
+\end{itemize}
+In particular, the last tests distinguish the first firm that
+loses one service level from the last firm still meeting both.
+
+\subsection{From one depleted firm to the last producer}
+
+Write $B_-=\min(Y,C)$ and $B_+=\max(Y,C)$ componentwise. The spread
+among the count times alone has a bound depending on the number
+of firms allowed to remain active.
+
+\begin{theorem}\label{th:spread}
+Fix $D_0>0$. There are $C,H_0$ and $\rho_0>0$ such that if
+$0<\sigma^2\log N\le D_0$, then with high probability,
+simultaneously for integers $1\le m\le\rho_0 N$ and $H\ge H_0$,
+\begin{align}
+ 0\le\per(B_+,1,\delta)-\hit(B_-,m,\delta)
+              &\le C(1+\log m),\label{eq:countspread}\\
+ \max\mathcal A(m,H)-\min\mathcal A(m,H)
+              &\le C\log N+H .\label{eq:allspread}
+\end{align}
+\end{theorem}
+
+For the original all-firm test, a first passage can thus precede
+permanent passage by only a bounded number of dates with high
+probability in this regime. At any finite $N$ the possibility of
+later recovery still matters.
+
+We use a local implication proved in \cref{lem:lowregion} in
+Appendix~\ref{sec:deep}. Under a fixed state bound, if
+$B_-\le10^{-10}$ throughout a sufficiently large fixed ball at one
+date, and productivity stays sufficiently close to $z$ there on a
+fixed surrounding time interval, its centre has $Q\le\epsilon$
+a fixed number of dates later. The argument first limits the
+possible size of a plan by using lagged orders. Once an input is
+exhausted, the rationed deliveries that can restore it are too
+small to do so before the plan falls.
+
+\begin{proof}[Proof of \cref{th:spread}]
+We first locate the first small $Q_i$ within an exponentially
+long observation period. We then use the graph to control late
+production, and the individual stock balances to control early
+service.
+
+\smallskip\noindent\textbf{Step 1. The graph and a common observation period.}
+With high probability every set of $s\le N/2$ vertices has at least
+$s/10$ distinct external out-neighbours and as many external
+in-neighbours. Indeed in the pairing of \cref{lem:balls}, all
+$6s$ outgoing stubs would otherwise go to the set and at most
+$\lfloor s/10\rfloor$ other vertices. The union bound for a given
+size is at most
+\[
+ \binom Ns\binom N{\lfloor s/10\rfloor}(1.1s/N)^{6s}
+ \le\left[e(10e)^{1/10}1.1^6(s/N)^{4.9}\right]^s.
+\]
+The base is below $1/4$ at $s=N/2$ and tends to zero for fixed
+$s$. Sum over $s$, reverse the arcs and condition on simplicity.
+Consequently, within directed distance $R$ upstream of any vertex
+there are at least $\min\{N/2,1.1^R\}$ vertices, and likewise
+downstream. The directed diameter is $O(\log N)$ since sufficiently
+large such neighbourhoods have more than half the vertices.
+
+Let $M=\lceil e^{A/\sigma^2}\rceil$ for a large fixed $A$.
+With high probability all marks through $2M$ lie in a fixed compact
+interval $I\subset(0,\infty)$ containing $z$ in its interior,
+by Gaussian tails and $N\le e^{D_0/\sigma^2}$. The upper bounds
+$U'\le qU+wLZ$, $G'\le r(G+U)$ and $S_{ij}'\le r(S_{ij}+W_j)$
+give a fixed coordinate bound $B$ there. The deterministic argument
+for \eqref{eq:ordinarypath} applies on $I$ by choosing the bounds on
+$J,Z,1/Z$ on $I$. In that argument vertices on a walk may repeat,
+since the induction uses inequalities on consecutive arcs only.
+For the resulting $\epsilon>0$ set
+\[
+ \theta=\inf\{t:\min_i Q_i(t)\le\epsilon\}.
+\]
+If a walk starts at a depleted vertex, meaning $Q_i\le\epsilon$,
+then in time measured from that date the endpoint of a walk of
+length $j$ satisfies
+\begin{equation}\label{eq:walkest}
+ H_i(h)\le C_2^{j+1}\qquad(h\le T_{j-1})
+\end{equation}
+while the compact bounds hold. This follows by applying
+\eqref{eq:ordinarypath} at each date up to $h$.
+
+We may take $A$ so large that $\theta\le M/2$ with high probability.
+The order of choices matters because $\epsilon$ itself depends on $A$.
+By the $L^{1/\sigma^2}$ bound in \cref{lem:deplete}, valid also on
+any finite graph, a coordinate at any fixed date exceeds a fixed
+$B_0$ with probability at most $e^{-c_1/\sigma^2}$. Apply
+\cref{lem:path} with this $B_0$, so its success cost $C_3$ in
+$e^{-C_3/\sigma^2}$ is independent of the length of time requested.
+Choose $A>C_3+1$, then $I,B,\epsilon$, and finally a fixed duration
+$t_0$ so large that \eqref{eq:path} gives
+$Q_i(t_0)\le \exp(C\log^2(t_0+2)-at_0)\le\epsilon$.
+A simple path of the required fixed length exists by the directed
+neighbourhood bound. Use disjoint time blocks on this same path,
+each long enough for all the marks in the proof of \cref{lem:path}.
+At least half of the $n$ blocks ending by $M/2$ have all required
+opening coordinates at most $B_0$ with high probability, by Markov's
+inequality for the number of exceptions. Here $n\asymp M$.
+At each such opening conditional success probability is at least
+$e^{-C_3/\sigma^2}$. The chance of failure at the first
+$\lfloor n/2\rfloor$ eligible openings if they occur is at most
+$(1-e^{-C_3/\sigma^2})^{\lfloor n/2\rfloor}$ by successive
+conditioning. This proves the claim without conditioning on any
+future compact bounds.
+
+\smallskip\noindent\textbf{Step 2. The upper bound after depletion.}
+From any vertex and to any endpoint there is a walk of length
+between $\lceil\log N\rceil$ and $C_4\log N$. Follow outgoing arcs
+for $\lceil\log N\rceil$ steps, then use a shortest directed path.
+Take $h=\lceil C_5\log N\rceil$ with $C_5$ large. Since $T_j$
+grows geometrically, \eqref{eq:walkest} gives $H_i(h)\le e^{ah/4}$
+at all endpoints from $\theta$. The convolution in \cref{lem:future}
+therefore gives $V(\theta+h)\le e^{-ah/2}$. The future mark tests
+of that lemma hold for every candidate starting date up to $M$
+except with probability $CN(M+1)e^{-c_2 h^2/\sigma^2}=o(1)$.
+Thus with high probability
+\begin{equation}\label{eq:aftertheta}
+                 \sup_{s\ge\theta+h} V(s)\le1/N
+\end{equation}
+by taking $C_5$ large enough.
+
+\smallskip\noindent\textbf{Step 3. When fewer than $m$ firms still supply both flows.}
+Take $J,D$ from \cref{lem:lowregion} at $B,\epsilon$.
+For each vertex and date through $M$, the mark requirement there
+fails with probability at most $e^{-c_3/\sigma^2}$ for large $N$.
+These mark tests are independent on disjoint balls conditionally
+on the graph.
+
+For a proposed endpoint and $m$, look upstream at directed distances
+between $d$ and $\lceil C_6 d\rceil$, where
+\[
+ d=d_*+\left\lceil\frac{\log m}{4\log 13}\right\rceil .
+\]
+We can select $b_0(m+1)$ centres there with disjoint radius-$J$
+balls, for any large fixed integer $b_0$, by taking $C_6,d_*$ large
+and $\rho_0$ small. Indeed the region has size at least
+$\min\{N/2,1.1^{\lceil C_6 d\rceil}\}-13^{d+1}$, and each selection
+removes at most $\mathcal B(2J)$ candidates. Choose $C_6$ with
+$1.1^{C_6}>13^4$. In the case of saturation at $N/2$ the subtracted
+term is $O(N^{1/4})$. This proves the assertion for $m\le\rho_0 N$.
+
+With high probability more than $m$ of these balls pass the mark
+test, simultaneously for every endpoint, $m$ and date through $M$.
+Indeed the failure bound for any one triple is at most
+$2^{b_0(m+1)}e^{-c_3 b_0(m+1)/(2\sigma^2)}$, and there are at most
+$N^2(M+1)$ triples. Choose $b_0$ large compared with $A+2D_0$
+and $1/c_3$. If $A_-(t,\delta)<m$, at least one passing ball for
+each endpoint has $B_-<\delta$ everywhere. By \cref{lem:lowregion}
+its centre is depleted at $t+D$. In particular $\theta\le t+D$.
+
+Use \eqref{eq:walkest} from those centres, now with
+$h_d=\lceil C_7d\rceil$ for large $C_7$, increasing $d_*$ last.
+Then $h_d\le T_{d-1}$ and $C_2^{\lceil C_6d\rceil+1}\le e^{ah_d/4}$.
+The same convolution and mark tests as in Step 2 give
+$\sup_{s\ge t+D+h_d} V(s)\le e^{-ah_d/4}<\delta$.
+The exception bound $CN^2(M+1)e^{-c_2 h_{d_*}^2/\sigma^2}$ tends
+to zero with $d_*$ sufficiently large. Since by \eqref{eq:aftertheta}
+all first count passages have occurred by $M$, this proves
+\eqref{eq:countspread}. With $m=\lfloor\rho_0N\rfloor$, at least $m$ firms have
+both flows at least $\delta$ for $t<\theta-D$. Thus for some
+fixed $a_0>0$,
+\begin{equation}\label{eq:beforetheta}
+            \min\{\by(t)/\ystar,\bh(t)\}\ge a_0\qquad(t<\theta-D).
+\end{equation}
+
+\smallskip\noindent\textbf{Step 4. Service until the first depletion.}
+Through date $\theta-1$ every plan is bounded below by a fixed
+$u_0>0$ by the argument of \cref{lem:early} on $I$.
+In fact $x=zS_{ij}/U_i$ is bounded by $\max\{r\kappa_0,bz/\min I\}$
+and the same bound on $G_i$ in terms of recent plans applies.
+We extend \eqref{eq:fillfloor} to all sufficiently long windows
+in this range.
+
+Fix small $\eta>0$. At each firm call a mark exceptional if
+$|Z/z-1|>\eta$. For any fixed block length $H_0$ there are fewer
+than $k_0$ exceptions per block through $M$ with high probability
+simultaneously at all firms, where $k_0$ can be chosen independently
+of $H_0$. Indeed use
+$N(M+1)2^{H_0}e^{-c_\eta k_0/\sigma^2}=o(1)$.
+For a fixed large $j_0$, after $j_0$ successive ordinary marks,
+iteration of \eqref{eq:input} gives
+\[
+ x\le\max\{zr^{j_0}B/u_0,b/(1-\eta)\}=b/(1-\eta).
+\]
+The second term uses $U'\ge qU$ and $r=q$.
+Thus \eqref{eq:potential} holds with additive error $\omega(\eta)$
+as in \cref{lem:early} except at a fraction $O(1/H_0)$ of dates in
+any window of length $H\ge H_0$. To see this, cover the window and
+its preceding $j_0$ dates by blocks of length $H_0$, charging at most
+$j_0+1$ dates per exception and allowing the first $j_0$ dates.
+On the remaining exceptional dates the error is bounded by a constant
+using the compact bounds. Summation gives, at every supplier,
+\[
+ [\alpha_j]_{t,H}\ge f_*-\omega(\eta)/V_0(b)-O(1/H_0)
+                   \qquad(H-1\le t<\theta).
+\]
+The constants in the last error may depend on $\eta$.
+In \eqref{eq:individual} dropping the terms $Y_i/Z_i$ on exceptional
+dates costs $O(1/H_0)$ in the lower bound. Taking the minimum over
+suppliers, $y_{\min}=\min_j [Y_j]_{t,H}$ satisfies
+\[
+ y_{\min}\ge c\min_j[\alpha_j]_{t,H}
+            +\frac{K}{rz(1+\eta)}y_{\min}-O(1/H_0).
+\]
+Choose $\eta$ small and then $H_0$ large. All firms meet both
+rolling levels before $\theta$. By \eqref{eq:aftertheta} all
+fail both from $\theta+h+H$ on. All count times are at least
+$\theta-D$ by Step 3. This proves \eqref{eq:allspread}.
+\end{proof}
+
+Together with stability near equilibrium, this argument describes
+the waiting time at very weak noise. Here the time until a crisis
+is exponentially longer than the spread among measurements on
+the same path.
+
+\begin{corollary}\label{cor:exponential}
+There are $b,c_1,c_2,\rho_0>0$ and $H_0$ such that for any fixed
+$H\ge H_0$ and $0<\sigma^2\log N\le b$, with high probability,
+simultaneously for $1\le m\le\rho_0N$,
+\[
+ e^{c_1/\sigma^2}\le\min\mathcal A(m,H)
+              \le\max\mathcal A(m,H)\le e^{c_2/\sigma^2}.
+\]
+\end{corollary}
+\begin{proof}
+Use \cref{th:spread} with $D_0=1$. By \cref{lem:stable} there is
+a fixed neighbourhood of $z$ within which all firms stay above
+all the stated levels. The probability of any mark leaving it
+through $\lceil e^{c_1/\sigma^2}\rceil$ is bounded by
+$CN e^{(c_1-c_3)/\sigma^2}=o(1)$ for $b+c_1<c_3$ and $b\le1$.
+For the other direction Step 1 of the proof of \cref{th:spread}
+gives $\theta\le M/2$ with high probability and Step 2 gives
+\eqref{eq:aftertheta}. All times are at most
+$M/2+C\log N+H$ there, so $c_2>A$ suffices.
+\end{proof}
+
+\subsection{Different histories at the same date}
+
+The spread in \cref{th:spread} concerns different measurements on
+one history. We next compare histories at a common date and amplitude.
+For a per-firm average $X_N$ define the finite-economy analogue of
+\eqref{eq:relative} by
+\[
+ \mathcal R_{N,t}^2(X_N)=
+        \frac{N\Var X_N(t)}{(\E X_N(t))^2(e^{\sigma^2}-1)} .
+\]
+We will use the following five averages, with the common window $H$
+for the last three,
+\begin{equation}\label{eq:five}
+ \by/\ystar,\quad\bh,\quad[\by/\ystar]_{t,H},\quad
+ [\bh]_{t,H},\quad N^{-1}\sum_i J_i(t).
+\end{equation}
+Each history uses one graph throughout. At a given date the variances
+in \cref{th:macrorisk} include randomness in both the draw of
+$\mathcal G$ and the productivity shocks. The theorem gives no
+corresponding lower bound conditional on a particular observed graph.
+
+\begin{theorem}\label{th:macrorisk}
+Suppose $m_N=o(N)$, $m_N\ge1$ and
+$N(\log N)^2\ll T\le N^p$ for a fixed $p>1$.
+Let $h_N\to\infty$, $h_N\ll\sqrt{T/N}$, and fix $0<\varepsilon<1/2$.
+There is a fixed $H_0$ such that for the collection
+\[
+ \mathcal A_N=\bigcup_{H_0\le H\le h_N}\mathcal A(m_N,H)
+\]
+the following holds outside $o(T)$ integer dates $t\in[T,2T]$.
+At every amplitude for which $\PP\{\tau\le t\}=p_0\in
+[\varepsilon,1-\varepsilon]$ for some $\tau\in\mathcal A_N$,
+uniformly for $\tau'\in\mathcal A_N$ and $X_N$ in \eqref{eq:five}
+with these windows,
+\begin{align}
+ \PP\{\tau'\le t\}&=p_0+o(1),&
+    \Var(\tau'\wedge t)&\ge c_1 h_N^2,\label{eq:timesagree}\\
+ \E X_N(t)&\asymp1,&\Var X_N(t)&\asymp1,\qquad
+                  \mathcal R_{N,t}^2(X_N)\asymp N\log N .\label{eq:macrorisk}
+\end{align}
+In particular total production and total household deliveries
+both have variance of order $N^2$ at every midpoint of these tests
+on the stated dates.
+\end{theorem}
+
+\begin{proof}
+All amplitudes in question are in
+$I_N=[b_1,B_1]/\sqrt{\log N}$ for large $N$, with fixed
+$0<b_1<B_1$. At lower amplitudes all firms stay near equilibrium
+through $2T$ with high probability by \cref{lem:stable} and a
+union bound on all marks. At larger bounded amplitudes all flows
+are uniformly small from $O(\log N)$ onwards with high probability
+by \cref{lem:future}, taking $B_1$ large. For $\sigma\ge\Sigma$
+use \eqref{eq:rootmoment}, summing the Markov bounds over all
+vertices and dates from $\lfloor T/2\rfloor$ on. These estimates
+cover the whole collection since $h_N=o(T)$. They also show existence
+of midpoints for each test by the continuity argument in
+\cref{sec:transition}.
+
+In the proof of \cref{th:spread} take $D_0=B_1^2$ and choose
+$A$ large enough that $3T\le M$ before fixing $H_0$. The error
+probabilities there tend to zero uniformly over $I_N$, under the
+respective laws at each amplitude. On the resulting events
+the times in $\mathcal A_N$ lie in
+$[\theta-D,\theta+C\log N+h_N]$. It remains to bound the chance that
+this interval contains the observation date, including when $\sigma$
+is chosen separately for each date.
+
+Put $\ell=\lceil D+C\log N+3h_N\rceil$ and
+$g_t(\sigma)=\PP\{|\theta-t|\le\ell\}$. The event depends on the
+history only through $3T$ and is fixed as a set of productivities
+since $\epsilon$ in the definition of $\theta$ is fixed on $I_N$.
+For the sum $S_*$ of all scores through $3T$ in the proof of
+\eqref{eq:score}, $\E|S_*|\le C\sqrt{NT\log N}$. A given
+$\theta$ can belong to at most $2\ell+1$ of the tested intervals.
+Hence
+\[
+ \sum_{t=T}^{2T}g_t\le2\ell+1,\qquad
+ \sum_{t=T}^{2T}|g_t'|
+ \le \E\left[|S_*|\sum_{t=T}^{2T}\ind\{|\theta-t|\le\ell\}\right]
+ \le C\ell\sqrt{NT\log N}.
+\]
+Bounding each supremum by its left endpoint value plus integrated
+absolute derivative gives
+\[
+ \sum_{t=T}^{2T}\sup_{\sigma\in I_N} g_t(\sigma)
+             \le C\ell\sqrt{NT}=o(T).
+\]
+Thus except on $o(T)$ dates this probability is $o(1)$ uniformly.
+For instance, discard dates exceeding the square root of the
+average supremum.
+
+On the other dates there are two possibilities up to probability
+$o(1)$. If $\theta<t-\ell$, all passage times are at most $t-h_N$
+and every average in \eqref{eq:five} is $O(1/N)$ by
+\eqref{eq:aftertheta}. If $\theta>t+\ell$, all times exceed $t$,
+the first two averages are bounded below by \eqref{eq:beforetheta}
+and every firm meets both rolling levels. These cases have probabilities
+$p_0+o(1)$ and $1-p_0+o(1)$, respectively, by the assumed passage
+probability. In particular the mean of each average is bounded
+below by a positive constant. For independent copies $V,V'$ of
+any one observation, $\Var V=\E[(V-V')^2]/2$. The two cases
+separate the possible values of $\tau'\wedge t$ by at least $h_N$
+and those of each $X_N(t)$ by at least a fixed $a_1>0$. Thus
+\[
+ \min\{h_N^{-2}\Var(\tau'\wedge t),\ a_1^{-2}\Var X_N(t)\}
+      \ge p_0(1-p_0)+o(1).
+\]
+The second moments of the averages are bounded by $Y_i\le LZ_i$ and
+$\alpha_i,J_i\le1$. Finally $e^{\sigma^2}-1\asymp1/\log N$,
+proving \eqref{eq:macrorisk}.
+\end{proof}
+
+For $T=\lfloor N^{3/2}\rfloor$ one can use $h_N=N^{1/4}/\log N$.
+In particular, on the stated dates the variance of the censored
+crisis time is at least $c_1 N^{1/2}/\log^2 N$. This lower bound
+leaves open the time exponent fitted in \cite[(B3)]{M2}, as well
+as the probability law at a prescribed individual date.
+The difference from \cref{th:peak} is that
+the variance here is large at any amplitude giving a nondegenerate
+passage probability, even if the location of the largest variance
+is unknown.
